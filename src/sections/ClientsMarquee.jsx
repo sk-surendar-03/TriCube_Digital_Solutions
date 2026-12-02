@@ -4,7 +4,8 @@ const clientLogos = [
   {
     id: 'hawklyn-tech',
     name: 'Hawklyn Tech',
-    website: null,
+    website: 'https://www.hawklyntech.in/',
+    ariaLabel: 'Visit Hawklyn Tech official website',
     logo: '/assets/clients/hawklyn-tech-transparent.png',
     alt: 'Hawklyn Tech',
     maxHeight: '56px',
@@ -35,6 +36,7 @@ export default function ClientsMarquee() {
     <section id="clients" style={{ background: '#FFFFFF' }}>
       {/* Header Container */}
       <div
+        data-aos="fade-up"
         style={{
           width: '100%',
           maxWidth: '1240px',
@@ -108,15 +110,15 @@ export default function ClientsMarquee() {
             gap: '24px 36px'
           }}
         >
-          {clientLogos.map((client) => {
+          {clientLogos.map((client, idx) => {
             const hasExternalUrl = Boolean(client.website);
             const linkProps = hasExternalUrl
               ? {
                   href: client.website,
                   target: '_blank',
                   rel: 'noopener noreferrer',
-                  'aria-label': `${client.name} Website (opens in new tab)`,
-                  title: `${client.name} - Official Website (opens in new tab)`
+                  'aria-label': client.ariaLabel || `${client.name} Website (opens in new tab)`,
+                  title: client.ariaLabel ? `${client.ariaLabel} (opens in new tab)` : `${client.name} - Official Website (opens in new tab)`
                 }
               : {
                   href: '#clients',
@@ -125,49 +127,58 @@ export default function ClientsMarquee() {
                 };
 
             return (
-              <a
+              <div
                 key={client.id}
-                {...linkProps}
+                data-aos="zoom-in"
+                data-aos-delay={idx * 100}
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  height: '84px',
+                  display: 'flex',
                   flex: '1 1 200px',
                   maxWidth: '320px',
-                  minWidth: '160px',
-                  padding: '12px clamp(14px, 3vw, 28px)',
-                  background: '#FFFFFF',
-                  border: '1px solid #D5DBE3',
-                  boxSizing: 'border-box',
-                  textDecoration: 'none',
-                  cursor: hasExternalUrl ? 'pointer' : 'default',
-                  transition: 'border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#1B6F64';
-                  e.currentTarget.style.boxShadow = '0 4px 14px rgba(27, 111, 100, 0.12)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#D5DBE3';
-                  e.currentTarget.style.boxShadow = 'none';
-                  e.currentTarget.style.transform = 'translateY(0)';
+                  minWidth: '160px'
                 }}
               >
-                <img
-                  src={client.logo}
-                  alt={client.alt}
+                <a
+                  {...linkProps}
                   style={{
-                    maxHeight: client.maxHeight,
-                    maxWidth: client.maxWidth,
-                    width: 'auto',
-                    height: 'auto',
-                    objectFit: 'contain',
-                    display: 'block'
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: '84px',
+                    width: '100%',
+                    padding: '12px clamp(14px, 3vw, 28px)',
+                    background: '#FFFFFF',
+                    border: '1px solid #D5DBE3',
+                    boxSizing: 'border-box',
+                    textDecoration: 'none',
+                    cursor: hasExternalUrl ? 'pointer' : 'default',
+                    transition: 'border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease'
                   }}
-                />
-              </a>
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = '#1B6F64';
+                    e.currentTarget.style.boxShadow = '0 4px 14px rgba(27, 111, 100, 0.12)';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = '#D5DBE3';
+                    e.currentTarget.style.boxShadow = 'none';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                  }}
+                >
+                  <img
+                    src={client.logo}
+                    alt={client.alt}
+                    style={{
+                      maxHeight: client.maxHeight,
+                      maxWidth: client.maxWidth,
+                      width: 'auto',
+                      height: 'auto',
+                      objectFit: 'contain',
+                      display: 'block'
+                    }}
+                  />
+                </a>
+              </div>
             );
           })}
         </div>

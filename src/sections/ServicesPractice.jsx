@@ -1,58 +1,77 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { servicesData } from '../data/services';
 
-export default function ServicesPractice() {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const selectedService = servicesData[selectedIndex];
+export default function ServicesPractice({ selectedIndex, setSelectedIndex }) {
+  const [localIndex, setLocalIndex] = useState(0);
+  const detailRef = useRef(null);
+
+  const activeIndex = selectedIndex !== undefined ? selectedIndex : localIndex;
+  const changeIndex = setSelectedIndex || setLocalIndex;
+  const selectedService = servicesData[activeIndex] || servicesData[0];
+
+  const handleTabClick = (index) => {
+    changeIndex(index);
+
+    // On mobile screens (<= 900px), smoothly bring the selected practice detail into view
+    if (typeof window !== 'undefined' && window.innerWidth <= 900 && detailRef.current) {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      detailRef.current.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+  };
 
   return (
-    <section id="services" style={{ background: '#FFFFFF' }}>
+    <section id="services" style={{ background: '#FFFFFF', overflowX: 'clip' }}>
       <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
         {/* Section Header */}
-        <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1B6F64', marginBottom: '20px' }}>
-          SERVICES
-        </div>
+        <div data-aos="fade-up">
+          <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1B6F64', marginBottom: '20px' }}>
+            SERVICES
+          </div>
 
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '24px 64px',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            marginBottom: 'clamp(36px, 5vw, 56px)'
-          }}
-        >
-          <h2
+          <div
             style={{
-              fontFamily: "'Fraunces', Georgia, serif",
-              fontWeight: 600,
-              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.015em',
-              margin: 0,
-              maxWidth: '640px',
-              textWrap: 'balance'
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '24px 64px',
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              marginBottom: 'clamp(36px, 5vw, 56px)'
             }}
           >
-            Seven practices, one delivery model.
-          </h2>
-          <p style={{ fontSize: 'clamp(15px, 2vw, 17px)', lineHeight: 1.6, color: '#33435A', margin: 0, maxWidth: '440px' }}>
-            Each engagement is staffed and governed the same way, whether it runs for three months or ten years. Select a service to see what it covers.
-          </p>
+            <h2
+              style={{
+                fontFamily: "'Fraunces', Georgia, serif",
+                fontWeight: 600,
+                fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
+                lineHeight: 1.2,
+                letterSpacing: '-0.015em',
+                margin: 0,
+                maxWidth: '640px',
+                textWrap: 'balance'
+              }}
+            >
+              Seven practices, one delivery model.
+            </h2>
+            <p style={{ fontSize: 'clamp(15px, 2vw, 17px)', lineHeight: 1.6, color: '#33435A', margin: 0, maxWidth: '440px' }}>
+              Each engagement is staffed and governed the same way, whether it runs for three months or ten years. Select a service to see what it covers.
+            </p>
+          </div>
         </div>
 
         {/* Interactive Service Selector Grid */}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', border: '1px solid #D5DBE3' }}>
           {/* Left Column: 7 Practice Tabs */}
-          <div style={{ flex: '1 1 320px', maxWidth: '100%', minWidth: 0, display: 'flex', flexDirection: 'column', background: '#F3F5F9' }}>
+          <div data-aos="fade-right" data-aos-delay="60" style={{ flex: '1 1 320px', maxWidth: '100%', minWidth: 0, display: 'flex', flexDirection: 'column', background: '#F3F5F9' }}>
             {servicesData.map((item, index) => {
-              const isSelected = index === selectedIndex;
+              const isSelected = index === activeIndex;
               return (
                 <button
                   key={item.num}
                   aria-pressed={isSelected}
-                  onClick={() => setSelectedIndex(index)}
+                  onClick={() => handleTabClick(index)}
                   type="button"
                   style={{
                     display: 'flex',
@@ -90,7 +109,22 @@ export default function ServicesPractice() {
           </div>
 
           {/* Right Column: Selected Practice Details */}
-          <div style={{ flex: '2 1 460px', minWidth: 0, background: '#14264F', color: '#FFFFFF', padding: 'clamp(32px, 5vw, 56px) clamp(20px, 5vw, 56px)', boxSizing: 'border-box' }}>
+          <div
+            ref={detailRef}
+            id="practice-detail"
+            data-aos="fade-left"
+            data-aos-delay="120"
+            tabIndex={-1}
+            style={{
+              flex: '2 1 460px',
+              minWidth: 0,
+              background: '#14264F',
+              color: '#FFFFFF',
+              padding: 'clamp(32px, 5vw, 56px) clamp(20px, 5vw, 56px)',
+              boxSizing: 'border-box',
+              outline: 'none'
+            }}
+          >
             <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#8FD8CB', marginBottom: '20px' }}>
               {selectedService.label}
             </div>

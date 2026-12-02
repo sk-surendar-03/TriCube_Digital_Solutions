@@ -31,25 +31,27 @@ export default function Approach() {
   return (
     <section id="approach" style={{ background: '#FFFFFF' }}>
       <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
-        <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1B6F64', marginBottom: '20px' }}>
-          HOW WE WORK
-        </div>
+        <div data-aos="fade-up">
+          <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1B6F64', marginBottom: '20px' }}>
+            HOW WE WORK
+          </div>
 
-        <h2
-          style={{
-            fontFamily: "'Fraunces', Georgia, serif",
-            fontWeight: 600,
-            fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-            lineHeight: 1.2,
-            letterSpacing: '-0.015em',
-            margin: '0 0 clamp(36px, 5vw, 72px) 0',
-            maxWidth: '780px',
-            color: '#14264F',
-            textWrap: 'balance'
-          }}
-        >
-          A clear process. From first conversation to successful delivery.
-        </h2>
+          <h2
+            style={{
+              fontFamily: "'Fraunces', Georgia, serif",
+              fontWeight: 600,
+              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
+              lineHeight: 1.2,
+              letterSpacing: '-0.015em',
+              margin: '0 0 clamp(36px, 5vw, 72px) 0',
+              maxWidth: '780px',
+              color: '#14264F',
+              textWrap: 'balance'
+            }}
+          >
+            A clear process. From first conversation to successful delivery.
+          </h2>
+        </div>
 
         <div
           className="steps"
@@ -60,8 +62,8 @@ export default function Approach() {
             rowGap: '56px'
           }}
         >
-          {stepsData.map((step) => (
-            <div key={step.num} className="step" style={{ minWidth: 0 }}>
+          {stepsData.map((step, idx) => (
+            <div key={step.num} className="step" data-aos="fade-up" data-aos-delay={idx * 90} style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '28px' }}>
                 <span
                   style={{

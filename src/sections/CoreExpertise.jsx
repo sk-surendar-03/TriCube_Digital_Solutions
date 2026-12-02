@@ -2,31 +2,33 @@ import React from 'react';
 
 export default function CoreExpertise() {
   return (
-    <section id="expertise" style={{ background: '#F3F5F9', borderTop: '1px solid #D5DBE3' }}>
+    <section id="expertise" style={{ background: '#F3F5F9', borderTop: '1px solid #D5DBE3', overflowX: 'clip' }}>
       <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
-        <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '20px' }}>
-          OUR CORE EXPERTISE
-        </div>
+        <div data-aos="fade-up">
+          <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '20px' }}>
+            OUR CORE EXPERTISE
+          </div>
 
-        <h2
-          style={{
-            fontFamily: "'Fraunces', Georgia, serif",
-            fontWeight: 600,
-            fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-            lineHeight: 1.2,
-            letterSpacing: '-0.015em',
-            margin: '0 0 clamp(36px, 5vw, 72px) 0',
-            maxWidth: '780px',
-            color: '#14264F',
-            textWrap: 'balance'
-          }}
-        >
-          Technology solutions and practical learning for a digital future.
-        </h2>
+          <h2
+            style={{
+              fontFamily: "'Fraunces', Georgia, serif",
+              fontWeight: 600,
+              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
+              lineHeight: 1.2,
+              letterSpacing: '-0.015em',
+              margin: '0 0 clamp(36px, 5vw, 72px) 0',
+              maxWidth: '780px',
+              color: '#14264F',
+              textWrap: 'balance'
+            }}
+          >
+            Technology solutions and practical learning for a digital future.
+          </h2>
+        </div>
 
         <div className="coregrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
           {/* Pillar 1: Software Development */}
-          <div className="core core-a" style={{ padding: '0 56px 0 0', minWidth: 0, boxSizing: 'border-box' }}>
+          <div data-aos="fade-right" data-aos-delay="60" className="core core-a" style={{ padding: '0 56px 0 0', minWidth: 0, boxSizing: 'border-box' }}>
             <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '20px' }}>
               01 &nbsp;SOFTWARE DEVELOPMENT
             </div>
@@ -81,7 +83,7 @@ export default function CoreExpertise() {
           </div>
 
           {/* Pillar 2: IT Training */}
-          <div className="core core-b" style={{ padding: '0 0 0 56px', minWidth: 0, boxSizing: 'border-box' }}>
+          <div data-aos="fade-left" data-aos-delay="120" className="core core-b" style={{ padding: '0 0 0 56px', minWidth: 0, boxSizing: 'border-box' }}>
             <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '20px' }}>
               02 &nbsp;IT TRAINING
             </div>

@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function ContactCTA() {
   return (
-    <section id="contact" style={{ background: '#1B6F64', color: '#FFFFFF' }}>
+    <section id="contact" style={{ background: '#1B6F64', color: '#FFFFFF', overflowX: 'clip' }}>
       <div
         style={{
           maxWidth: '1240px',
@@ -16,7 +17,7 @@ export default function ContactCTA() {
           justifyContent: 'space-between'
         }}
       >
-        <div style={{ flex: '1 1 480px', minWidth: 0, maxWidth: '720px' }}>
+        <div data-aos="fade-right" style={{ flex: '1 1 480px', minWidth: 0, maxWidth: '720px' }}>
           <h2
             style={{
               fontFamily: "'Fraunces', Georgia, serif",
@@ -36,22 +37,24 @@ export default function ContactCTA() {
           </p>
         </div>
 
-        <a
-          className="btnlight"
-          href="/contact"
-          style={{
-            background: '#FFFFFF',
-            color: '#14264F',
-            fontWeight: 600,
-            fontSize: '16px',
-            padding: '0 32px',
-            minHeight: '56px',
-            display: 'inline-flex',
-            alignItems: 'center'
-          }}
-        >
-          Contact us
-        </a>
+        <div data-aos="fade-left" data-aos-delay="100">
+          <Link
+            className="btnlight"
+            to="/contact"
+            style={{
+              background: '#FFFFFF',
+              color: '#14264F',
+              fontWeight: 600,
+              fontSize: '16px',
+              padding: '0 32px',
+              minHeight: '56px',
+              display: 'inline-flex',
+              alignItems: 'center'
+            }}
+          >
+            Contact us
+          </Link>
+        </div>
       </div>
     </section>
   );

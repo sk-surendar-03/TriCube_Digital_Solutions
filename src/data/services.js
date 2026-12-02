@@ -77,3 +77,33 @@ export const servicesData = [
     ]
   }
 ];
+
+export const findServiceIndexByQuery = (query) => {
+  if (!query || typeof query !== 'string') return -1;
+  const q = query.trim().toLowerCase();
+  if (!q) return -1;
+
+  // Direct keyword matching for the 7 practices
+  const dictionary = [
+    { index: 0, keywords: ['cloud and infrastructure', 'cloud', 'infrastructure', 'devops', 'migration', 'hybrid', 'aws', 'azure'] },
+    { index: 1, keywords: ['data and artificial intelligence', 'data and ai', 'data', 'artificial intelligence', 'analytics', 'machine learning', 'ai', 'ml', 'reporting', 'governance'] },
+    { index: 2, keywords: ['application engineering', 'application', 'engineering', 'custom software', 'legacy', 'api', 'apis', 'modernisation', 'modernization', 'software development', 'software'] },
+    { index: 3, keywords: ['cybersecurity', 'cyber', 'security', 'identity', 'risk', 'compliance', 'threat', 'audit'] },
+    { index: 4, keywords: ['enterprise platforms', 'enterprise', 'erp', 'crm', 'workflow', 'automation', 'platform'] },
+    { index: 5, keywords: ['managed services', 'managed', '24/7', 'monitoring', 'support', 'operation'] },
+    { index: 6, keywords: ['training courses', 'training and education', 'training', 'education', 'course', 'courses', 'learning', 'student', 'students', 'corporate training'] }
+  ];
+
+  for (const item of dictionary) {
+    if (item.keywords.some(k => q.includes(k) || k.includes(q))) {
+      return item.index;
+    }
+  }
+
+  // Fallback search across title, description and points in servicesData
+  return servicesData.findIndex((s) => {
+    return s.title.toLowerCase().includes(q) ||
+           s.long.toLowerCase().includes(q) ||
+           s.points.some(p => p.toLowerCase().includes(q));
+  });
+};

@@ -210,14 +210,20 @@ export default function ContactPage() {
         id="contact-hero"
         style={{
           position: 'relative',
-          background: '#14264F',
+          backgroundImage: 'url(/assets/contact-hero.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center center',
           color: '#FFFFFF',
           padding: 'clamp(80px, 12vw, 112px) clamp(20px, 4vw, 40px) clamp(56px, 8vw, 96px)',
           boxSizing: 'border-box',
-          textAlign: 'center'
+          textAlign: 'center',
+          overflow: 'hidden'
         }}
       >
-        <div style={{ maxWidth: '1080px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+        {/* Left-heavy overlay: hides embedded image text on the left, reveals contact visuals on the right */}
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(10,22,50,0.96) 0%, rgba(10,22,50,0.92) 30%, rgba(10,22,50,0.60) 55%, rgba(10,22,50,0.38) 100%)', zIndex: 0 }} />
+
+        <div data-aos="fade-up" style={{ maxWidth: '1080px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           {/* Gold Accent Bar */}
           <div style={{ width: '48px', height: '4px', background: '#C98A1B', margin: '0 auto 24px' }} />
 
@@ -274,7 +280,8 @@ export default function ContactPage() {
         style={{
           background: '#F8FAFC',
           padding: 'clamp(56px, 8vw, 96px) clamp(20px, 4vw, 40px) clamp(64px, 8vw, 112px)',
-          boxSizing: 'border-box'
+          boxSizing: 'border-box',
+          overflowX: 'clip'
         }}
       >
         <div
@@ -289,6 +296,7 @@ export default function ContactPage() {
         >
           {/* Left Column: Contact Information */}
           <div
+            data-aos="fade-right"
             style={{
               display: 'flex',
               flexDirection: 'column',
@@ -484,6 +492,8 @@ export default function ContactPage() {
 
           {/* Right Column: Contact Form */}
           <div
+            data-aos="fade-left"
+            data-aos-delay="100"
             style={{
               background: '#FFFFFF',
               border: '1px solid #D5DBE3',
@@ -586,173 +596,179 @@ export default function ContactPage() {
             {/* Form */}
             <form onSubmit={handleSubmit} noValidate>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-                {/* 1. Full Name */}
-                <div>
-                  <label
-                    htmlFor="fullName"
-                    style={{
-                      display: 'block',
-                      fontSize: '14px',
-                      fontWeight: 600,
-                      color: '#14264F',
-                      marginBottom: '8px'
-                    }}
-                  >
-                    Full Name <span style={{ color: '#DC2626' }}>*</span>
-                  </label>
-                  <input
-                    id="fullName"
-                    name="fullName"
-                    type="text"
-                    value={formData.fullName}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="Enter your full name"
-                    aria-invalid={Boolean(errors.fullName)}
-                    aria-describedby={errors.fullName ? 'fullName-error' : undefined}
-                    style={{
-                      width: '100%',
-                      boxSizing: 'border-box',
-                      minHeight: '48px',
-                      padding: '10px 14px',
-                      fontSize: '15px',
-                      fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
-                      border: `1px solid ${errors.fullName && touched.fullName ? '#DC2626' : '#D5DBE3'}`,
-                      background: '#FFFFFF',
-                      color: '#14264F',
-                      outline: 'none'
-                    }}
-                  />
-                  {errors.fullName && touched.fullName && (
-                    <div id="fullName-error" style={{ color: '#DC2626', fontSize: '13px', marginTop: '6px' }}>
-                      {errors.fullName}
-                    </div>
-                  )}
+                {/* Row 1: Full Name and Email Address */}
+                <div className="contact-form-row">
+                  {/* 1. Full Name */}
+                  <div>
+                    <label
+                      htmlFor="fullName"
+                      style={{
+                        display: 'block',
+                        fontSize: '14px',
+                        fontWeight: 600,
+                        color: '#14264F',
+                        marginBottom: '8px'
+                      }}
+                    >
+                      Full Name <span style={{ color: '#DC2626' }}>*</span>
+                    </label>
+                    <input
+                      id="fullName"
+                      name="fullName"
+                      type="text"
+                      value={formData.fullName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder="Enter your full name"
+                      aria-invalid={Boolean(errors.fullName)}
+                      aria-describedby={errors.fullName ? 'fullName-error' : undefined}
+                      style={{
+                        width: '100%',
+                        boxSizing: 'border-box',
+                        minHeight: '48px',
+                        padding: '10px 14px',
+                        fontSize: '15px',
+                        fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
+                        border: `1px solid ${errors.fullName && touched.fullName ? '#DC2626' : '#D5DBE3'}`,
+                        background: '#FFFFFF',
+                        color: '#14264F',
+                        outline: 'none'
+                      }}
+                    />
+                    {errors.fullName && touched.fullName && (
+                      <div id="fullName-error" style={{ color: '#DC2626', fontSize: '13px', marginTop: '6px' }}>
+                        {errors.fullName}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 2. Email Address */}
+                  <div>
+                    <label
+                      htmlFor="email"
+                      style={{
+                        display: 'block',
+                        fontSize: '14px',
+                        fontWeight: 600,
+                        color: '#14264F',
+                        marginBottom: '8px'
+                      }}
+                    >
+                      Email Address <span style={{ color: '#DC2626' }}>*</span>
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder="you@company.com"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
+                      style={{
+                        width: '100%',
+                        boxSizing: 'border-box',
+                        minHeight: '48px',
+                        padding: '10px 14px',
+                        fontSize: '15px',
+                        fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
+                        border: `1px solid ${errors.email && touched.email ? '#DC2626' : '#D5DBE3'}`,
+                        background: '#FFFFFF',
+                        color: '#14264F',
+                        outline: 'none'
+                      }}
+                    />
+                    {errors.email && touched.email && (
+                      <div id="email-error" style={{ color: '#DC2626', fontSize: '13px', marginTop: '6px' }}>
+                        {errors.email}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
-                {/* 2. Email Address */}
-                <div>
-                  <label
-                    htmlFor="email"
-                    style={{
-                      display: 'block',
-                      fontSize: '14px',
-                      fontWeight: 600,
-                      color: '#14264F',
-                      marginBottom: '8px'
-                    }}
-                  >
-                    Email Address <span style={{ color: '#DC2626' }}>*</span>
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="you@company.com"
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'email-error' : undefined}
-                    style={{
-                      width: '100%',
-                      boxSizing: 'border-box',
-                      minHeight: '48px',
-                      padding: '10px 14px',
-                      fontSize: '15px',
-                      fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
-                      border: `1px solid ${errors.email && touched.email ? '#DC2626' : '#D5DBE3'}`,
-                      background: '#FFFFFF',
-                      color: '#14264F',
-                      outline: 'none'
-                    }}
-                  />
-                  {errors.email && touched.email && (
-                    <div id="email-error" style={{ color: '#DC2626', fontSize: '13px', marginTop: '6px' }}>
-                      {errors.email}
-                    </div>
-                  )}
-                </div>
+                {/* Row 2: Phone Number and Organization */}
+                <div className="contact-form-row">
+                  {/* 3. Phone Number */}
+                  <div>
+                    <label
+                      htmlFor="phone"
+                      style={{
+                        display: 'block',
+                        fontSize: '14px',
+                        fontWeight: 600,
+                        color: '#14264F',
+                        marginBottom: '8px'
+                      }}
+                    >
+                      Phone Number <span style={{ color: '#DC2626' }}>*</span>
+                    </label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder="+91 98765 43210"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'phone-error' : undefined}
+                      style={{
+                        width: '100%',
+                        boxSizing: 'border-box',
+                        minHeight: '48px',
+                        padding: '10px 14px',
+                        fontSize: '15px',
+                        fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
+                        border: `1px solid ${errors.phone && touched.phone ? '#DC2626' : '#D5DBE3'}`,
+                        background: '#FFFFFF',
+                        color: '#14264F',
+                        outline: 'none'
+                      }}
+                    />
+                    {errors.phone && touched.phone && (
+                      <div id="phone-error" style={{ color: '#DC2626', fontSize: '13px', marginTop: '6px' }}>
+                        {errors.phone}
+                      </div>
+                    )}
+                  </div>
 
-                {/* 3. Phone Number */}
-                <div>
-                  <label
-                    htmlFor="phone"
-                    style={{
-                      display: 'block',
-                      fontSize: '14px',
-                      fontWeight: 600,
-                      color: '#14264F',
-                      marginBottom: '8px'
-                    }}
-                  >
-                    Phone Number <span style={{ color: '#DC2626' }}>*</span>
-                  </label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="+91 98765 43210"
-                    aria-invalid={Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? 'phone-error' : undefined}
-                    style={{
-                      width: '100%',
-                      boxSizing: 'border-box',
-                      minHeight: '48px',
-                      padding: '10px 14px',
-                      fontSize: '15px',
-                      fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
-                      border: `1px solid ${errors.phone && touched.phone ? '#DC2626' : '#D5DBE3'}`,
-                      background: '#FFFFFF',
-                      color: '#14264F',
-                      outline: 'none'
-                    }}
-                  />
-                  {errors.phone && touched.phone && (
-                    <div id="phone-error" style={{ color: '#DC2626', fontSize: '13px', marginTop: '6px' }}>
-                      {errors.phone}
-                    </div>
-                  )}
-                </div>
-
-                {/* 4. Organization (Optional) */}
-                <div>
-                  <label
-                    htmlFor="organization"
-                    style={{
-                      display: 'block',
-                      fontSize: '14px',
-                      fontWeight: 600,
-                      color: '#14264F',
-                      marginBottom: '8px'
-                    }}
-                  >
-                    Organization / Company{' '}
-                    <span style={{ color: '#64748B', fontWeight: 400, fontSize: '13px' }}>(Optional)</span>
-                  </label>
-                  <input
-                    id="organization"
-                    name="organization"
-                    type="text"
-                    value={formData.organization}
-                    onChange={handleChange}
-                    placeholder="Company, Institute or Organization name"
-                    style={{
-                      width: '100%',
-                      boxSizing: 'border-box',
-                      minHeight: '48px',
-                      padding: '10px 14px',
-                      fontSize: '15px',
-                      fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
-                      border: '1px solid #D5DBE3',
-                      background: '#FFFFFF',
-                      color: '#14264F',
-                      outline: 'none'
-                    }}
-                  />
+                  {/* 4. Organization (Optional) */}
+                  <div>
+                    <label
+                      htmlFor="organization"
+                      style={{
+                        display: 'block',
+                        fontSize: '14px',
+                        fontWeight: 600,
+                        color: '#14264F',
+                        marginBottom: '8px'
+                      }}
+                    >
+                      Organization / Company{' '}
+                      <span style={{ color: '#64748B', fontWeight: 400, fontSize: '13px' }}>(Optional)</span>
+                    </label>
+                    <input
+                      id="organization"
+                      name="organization"
+                      type="text"
+                      value={formData.organization}
+                      onChange={handleChange}
+                      placeholder="Company, Institute or Organization name"
+                      style={{
+                        width: '100%',
+                        boxSizing: 'border-box',
+                        minHeight: '48px',
+                        padding: '10px 14px',
+                        fontSize: '15px',
+                        fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
+                        border: '1px solid #D5DBE3',
+                        background: '#FFFFFF',
+                        color: '#14264F',
+                        outline: 'none'
+                      }}
+                    />
+                  </div>
                 </div>
 
                 {/* 5. Enquiry Type (Dropdown) */}
@@ -929,8 +945,20 @@ export default function ContactPage() {
                       }}
                     />
                     <span>
-                      I consent to TriCube Digital Solutions storing and processing my submitted details in accordance
-                      with its privacy standards to respond to this enquiry.{' '}
+                      I consent to TriCube Digital Solutions processing my submitted details in accordance with its{' '}
+                      <Link
+                        to="/privacy-policy"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          color: '#1F7A6E',
+                          fontWeight: 600,
+                          textDecoration: 'underline',
+                          textUnderlineOffset: '2px',
+                        }}
+                      >
+                        Privacy Policy
+                      </Link>{' '}
+                      to respond to this enquiry.{' '}
                       <span style={{ color: '#DC2626' }}>*</span>
                     </span>
                   </label>

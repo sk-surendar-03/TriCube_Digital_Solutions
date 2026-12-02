@@ -1,16 +1,20 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useCookieConsent } from '../../context/CookieConsentContext';
 
 export default function Footer() {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const getNavHref = (hash) => (isHome ? hash : `/${hash}`);
   const currentYear = new Date().getFullYear();
+  const { reopenSettings } = useCookieConsent();
 
   return (
     <footer className="foot" style={{ background: '#14264F', color: '#C9D2DE' }}>
       <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(56px, 8vw, 72px) clamp(20px, 4vw, 40px) 32px', boxSizing: 'border-box' }}>
         <div
+          data-aos="fade-up"
+          data-aos-offset="20"
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -65,8 +69,23 @@ export default function Footer() {
                 </span>
               </span>
             </Link>
-            <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.65, maxWidth: '320px', color: '#C9D2DE' }}>
+            <p style={{ margin: '0 0 6px', fontSize: '14px', lineHeight: 1.65, maxWidth: '320px', color: '#C9D2DE' }}>
               Salem, Tamil Nadu, India
+            </p>
+            <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.65 }}>
+              <a
+                href="mailto:contact@tricubedigitalsolutions.com"
+                style={{
+                  color: '#8FD8CB',
+                  textDecoration: 'none',
+                  wordBreak: 'break-word',
+                  transition: 'color 0.15s ease'
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '#8FD8CB')}
+              >
+                contact@tricubedigitalsolutions.com
+              </a>
             </p>
           </div>
 
@@ -123,6 +142,39 @@ export default function Footer() {
           }}
         >
           <span>© {currentYear} TriCube Digital Solutions. All rights reserved.</span>
+          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <Link
+              to="/privacy-policy"
+              style={{
+                fontSize: '13px',
+                color: '#A0ADC0',
+                textDecoration: 'underline',
+                textUnderlineOffset: '2px',
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = '#A0ADC0')}
+            >
+              Privacy Policy
+            </Link>
+          <button
+            onClick={reopenSettings}
+            style={{
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              fontSize: '13px',
+              color: '#A0ADC0',
+              padding: 0,
+              textDecoration: 'underline',
+              textUnderlineOffset: '2px',
+              fontFamily: 'inherit',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = '#A0ADC0')}
+          >
+            Cookie Settings
+          </button>
+          </div>
         </div>
       </div>
     </footer>

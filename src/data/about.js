@@ -137,6 +137,6 @@ export const aboutData = {
     title: "Let's Build What's Next",
     text: 'Whether you are looking to develop a technology solution, strengthen your digital capabilities or advance your technical skills, TriCube Digital Solutions is ready to explore the possibilities with you.',
     buttonText: "Let's connect and move forward together.",
-    email: 'mailto:[EMAIL ADDRESS]'
+    email: 'mailto:contact@tricubedigitalsolutions.com'
   }
 };

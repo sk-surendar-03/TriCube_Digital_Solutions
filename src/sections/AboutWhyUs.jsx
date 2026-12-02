@@ -23,7 +23,7 @@ export default function AboutWhyUs() {
   return (
     <section id="about" style={{ background: '#F3F5F9', borderTop: '1px solid #D5DBE3' }}>
       <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 80px', alignItems: 'flex-start', marginBottom: 'clamp(40px, 6vw, 80px)' }}>
+        <div data-aos="fade-up" style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 80px', alignItems: 'flex-start', marginBottom: 'clamp(40px, 6vw, 80px)' }}>
           <div style={{ flex: '1 1 380px', minWidth: 0 }}>
             <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '20px' }}>
               WHY TRICUBE
@@ -61,10 +61,12 @@ export default function AboutWhyUs() {
             rowGap: '48px'
           }}
         >
-          {strengthsData.map((item) => (
+          {strengthsData.map((item, idx) => (
             <div
               key={item.title}
               className="strength"
+              data-aos="fade-up"
+              data-aos-delay={idx * 80}
               style={{ minWidth: 0, borderTop: '1px solid #14264F', paddingTop: '28px' }}
             >
               <div style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '14px' }}>

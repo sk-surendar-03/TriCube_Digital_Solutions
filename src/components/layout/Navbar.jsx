@@ -1,13 +1,76 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import PillNav from '../ui/PillNav';
+
+const RouterLink = React.forwardRef(function RouterLink({ href, ...rest }, ref) {
+  return <Link ref={ref} to={href} {...rest} />;
+});
+
+const SECTION_HASHES = ['#services', '#industries', '#approach'];
 
 export default function Navbar() {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState(null);
 
   // Helper for hash links depending on whether user is on homepage or /about
   const getNavHref = (hash) => (isHome ? hash : `/${hash}`);
+
+  const navItems = useMemo(
+    () => [
+      { label: 'Services', href: getNavHref('#services'), hash: '#services' },
+      { label: 'Industries', href: getNavHref('#industries'), hash: '#industries' },
+      { label: 'How we work', href: getNavHref('#approach'), hash: '#approach' },
+      { label: 'About', href: '/about' }
+    ],
+    [isHome]
+  );
+
+  // Sync active section from URL hash or homepage scroll position
+  useEffect(() => {
+    if (!isHome) {
+      setActiveSection(null);
+      return undefined;
+    }
+
+    if (SECTION_HASHES.includes(location.hash)) {
+      setActiveSection(location.hash);
+    }
+
+    const updateActiveOnScroll = () => {
+      const scrollMarker = window.scrollY + 180;
+      let current = null;
+      for (const hash of SECTION_HASHES) {
+        const el = document.getElementById(hash.slice(1));
+        if (el && el.offsetTop <= scrollMarker) {
+          current = hash;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    updateActiveOnScroll();
+    window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+    return () => window.removeEventListener('scroll', updateActiveOnScroll);
+  }, [isHome, location.hash]);
+
+  const activeHref = useMemo(() => {
+    if (location.pathname === '/about') return '/about';
+    if (isHome && activeSection) return activeSection;
+    return null;
+  }, [location.pathname, isHome, activeSection]);
+
+  const handlePillClick = (item) => {
+    if (item.hash && isHome) {
+      setActiveSection(item.hash);
+      const target = document.getElementById(item.hash.slice(1));
+      if (target) {
+        const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    }
+  };
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
@@ -46,27 +109,39 @@ export default function Navbar() {
     <>
       {/* Top Utility Bar */}
       <div style={{ background: '#14264F', color: '#C9D2DE', fontSize: '13px' }}>
-        <div
-          style={{
-            maxWidth: '1240px',
-            margin: '0 auto',
-            padding: '0 40px',
-            boxSizing: 'border-box',
-            minHeight: '40px',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '8px'
-          }}
-        >
-          <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
-            <Link to="/about" style={{ color: location.pathname === '/about' ? '#FFFFFF' : '#C9D2DE' }}>
+        <div className="utility-bar-inner">
+          <div className="utility-nav-links" style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+            <Link to="/about" style={{ color: location.pathname === '/about' ? '#FFFFFF' : '#C9D2DE', textDecoration: 'none' }}>
               About
             </Link>
-            <Link to="/contact" style={{ color: location.pathname === '/contact' ? '#FFFFFF' : '#C9D2DE' }}>
+            <Link to="/contact" style={{ color: location.pathname === '/contact' ? '#FFFFFF' : '#C9D2DE', textDecoration: 'none' }}>
               Contact
             </Link>
+          </div>
+          <div className="utility-contact-info" style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            <a
+              href="mailto:contact@tricubedigitalsolutions.com"
+              className="utility-email"
+              style={{
+                color: '#C9D2DE',
+                textDecoration: 'none',
+                whiteSpace: 'nowrap',
+                transition: 'color 0.15s ease'
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = '#C9D2DE')}
+            >
+              contact@tricubedigitalsolutions.com
+            </a>
+            <span
+              className="utility-location"
+              style={{
+                color: '#8E9EB5',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              Salem, Tamil Nadu, India
+            </span>
           </div>
         </div>
       </div>
@@ -126,23 +201,40 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Primary Navigation Menu */}
-          <nav aria-label="Primary" className="nav" style={{ display: 'flex', gap: '36px', alignItems: 'center' }}>
-            <a href={getNavHref('#services')}>Services</a>
-            <a href={getNavHref('#industries')}>Industries</a>
-            <a href={getNavHref('#approach')}>How we work</a>
-            <Link to="/about" style={{ color: location.pathname === '/about' ? '#1B6F64' : '#14264F' }}>
-              About
-            </Link>
-          </nav>
+          {/* Desktop Primary Pill Navigation */}
+          <div className="nav" style={{ display: 'flex', alignItems: 'center' }}>
+            <PillNav
+              className="tricube-pill-nav"
+              items={navItems}
+              activeHref={activeHref}
+              linkComponent={RouterLink}
+              onItemClick={handlePillClick}
+              theme="light"
+              surface="solid"
+              itemStyle="plain"
+              hoverEffect="fill"
+              indicator="dot"
+              size="md"
+              collapse="never"
+              intro={false}
+              barColor="#F3F5F9"
+              borderColor="#D5DBE3"
+              textColor="#14264F"
+              highlightColor="#14264F"
+              highlightTextColor="#FFFFFF"
+              dotColor="#1B6F64"
+              ariaLabel="Primary"
+            />
+          </div>
 
           {/* Header Action & Hamburger Toggle */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <Link
               className="btn desktop-contact-btn"
               to="/contact"
+              aria-current={location.pathname === '/contact' ? 'page' : undefined}
               style={{
-                background: '#14264F',
+                background: location.pathname === '/contact' ? '#1B6F64' : '#14264F',
                 color: '#FFFFFF',
                 fontWeight: 600,
                 fontSize: '15px',
@@ -313,51 +405,52 @@ export default function Navbar() {
                 flex: 1
               }}
             >
-              <a
-                href={getNavHref('#services')}
+              <Link
+                to={getNavHref('#services')}
                 onClick={closeMenu}
                 style={{
                   fontSize: '16px',
                   fontWeight: 600,
-                  color: '#14264F',
+                  color: isHome && activeSection === '#services' ? '#1B6F64' : '#14264F',
                   textDecoration: 'none',
                   padding: '12px 14px',
                   borderBottom: '1px solid #F1F5F9'
                 }}
               >
                 Services
-              </a>
-              <a
-                href={getNavHref('#industries')}
+              </Link>
+              <Link
+                to={getNavHref('#industries')}
                 onClick={closeMenu}
                 style={{
                   fontSize: '16px',
                   fontWeight: 600,
-                  color: '#14264F',
+                  color: isHome && activeSection === '#industries' ? '#1B6F64' : '#14264F',
                   textDecoration: 'none',
                   padding: '12px 14px',
                   borderBottom: '1px solid #F1F5F9'
                 }}
               >
                 Industries
-              </a>
-              <a
-                href={getNavHref('#approach')}
+              </Link>
+              <Link
+                to={getNavHref('#approach')}
                 onClick={closeMenu}
                 style={{
                   fontSize: '16px',
                   fontWeight: 600,
-                  color: '#14264F',
+                  color: isHome && activeSection === '#approach' ? '#1B6F64' : '#14264F',
                   textDecoration: 'none',
                   padding: '12px 14px',
                   borderBottom: '1px solid #F1F5F9'
                 }}
               >
                 How We Work
-              </a>
+              </Link>
               <Link
                 to="/about"
                 onClick={closeMenu}
+                aria-current={location.pathname === '/about' ? 'page' : undefined}
                 style={{
                   fontSize: '16px',
                   fontWeight: 600,
@@ -374,11 +467,12 @@ export default function Navbar() {
                 <Link
                   to="/contact"
                   onClick={closeMenu}
+                  aria-current={location.pathname === '/contact' ? 'page' : undefined}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    background: '#14264F',
+                    background: location.pathname === '/contact' ? '#1B6F64' : '#14264F',
                     color: '#FFFFFF',
                     fontWeight: 600,
                     fontSize: '15px',

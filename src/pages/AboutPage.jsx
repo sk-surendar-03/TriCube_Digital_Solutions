@@ -11,7 +11,9 @@ export default function AboutPage() {
         id="about-top"
         style={{
           position: 'relative',
-          background: '#14264F',
+          backgroundImage: 'url(/assets/about-hero.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center center',
           color: '#FFFFFF',
           padding: 'clamp(80px, 12vw, 120px) clamp(20px, 4vw, 40px) clamp(56px, 8vw, 96px)',
           boxSizing: 'border-box',
@@ -19,7 +21,10 @@ export default function AboutPage() {
           overflow: 'hidden'
         }}
       >
-        <div style={{ maxWidth: '1080px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+        {/* Overlay for text readability */}
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(14,28,58,0.62)', zIndex: 0 }} />
+
+        <div data-aos="fade-up" style={{ maxWidth: '1080px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           {/* Gold Accent Bar */}
           <div style={{ width: '48px', height: '4px', background: '#C98A1B', margin: '0 auto 28px' }} />
 
@@ -80,7 +85,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Who We Are */}
-      <section style={{ background: '#FFFFFF' }}>
+      <section style={{ background: '#FFFFFF', overflowX: 'clip' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
           <div
             style={{
@@ -91,7 +96,7 @@ export default function AboutPage() {
             }}
           >
             {/* Left Header */}
-            <div style={{ flex: '1 1 380px', minWidth: 0 }}>
+            <div data-aos="fade-right" style={{ flex: '1 1 380px', minWidth: 0 }}>
               <div
                 style={{
                   fontSize: '13px',
@@ -121,7 +126,7 @@ export default function AboutPage() {
             </div>
 
             {/* Right Narrative */}
-            <div style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <div data-aos="fade-left" data-aos-delay="80" style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {whoWeAre.paragraphs.map((p, i) => (
                 <p
                   key={i}
@@ -142,35 +147,37 @@ export default function AboutPage() {
       </section>
 
       {/* 3. What We Do (Two Core Areas) */}
-      <section style={{ background: '#F3F5F9', borderTop: '1px solid #D5DBE3', borderBottom: '1px solid #D5DBE3' }}>
+      <section style={{ background: '#F3F5F9', borderTop: '1px solid #D5DBE3', borderBottom: '1px solid #D5DBE3', overflowX: 'clip' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
-          <div
-            style={{
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.14em',
-              color: '#1F7A6E',
-              marginBottom: '20px'
-            }}
-          >
-            {whatWeDo.tag}
-          </div>
+          <div data-aos="fade-up">
+            <div
+              style={{
+                fontSize: '13px',
+                fontWeight: 600,
+                letterSpacing: '0.14em',
+                color: '#1F7A6E',
+                marginBottom: '20px'
+              }}
+            >
+              {whatWeDo.tag}
+            </div>
 
-          <h2
-            style={{
-              fontFamily: "'Fraunces', Georgia, serif",
-              fontWeight: 600,
-              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.015em',
-              margin: '0 0 clamp(36px, 5vw, 72px) 0',
-              maxWidth: '780px',
-              color: '#14264F',
-              textWrap: 'balance'
-            }}
-          >
-            {whatWeDo.subtitle}
-          </h2>
+            <h2
+              style={{
+                fontFamily: "'Fraunces', Georgia, serif",
+                fontWeight: 600,
+                fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
+                lineHeight: 1.2,
+                letterSpacing: '-0.015em',
+                margin: '0 0 clamp(36px, 5vw, 72px) 0',
+                maxWidth: '780px',
+                color: '#14264F',
+                textWrap: 'balance'
+              }}
+            >
+              {whatWeDo.subtitle}
+            </h2>
+          </div>
 
           <div className="coregrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
             {whatWeDo.areas.map((area, idx) => {
@@ -178,6 +185,8 @@ export default function AboutPage() {
               return (
                 <div
                   key={area.num}
+                  data-aos={isFirst ? 'fade-right' : 'fade-left'}
+                  data-aos-delay={idx * 80}
                   className={`core ${isFirst ? 'core-a' : 'core-b'}`}
                   style={{
                     padding: isFirst ? '0 56px 0 0' : '0 0 0 56px',
@@ -256,7 +265,7 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Mission & Vision */}
-      <section style={{ background: '#FFFFFF' }}>
+      <section style={{ background: '#FFFFFF', overflowX: 'clip' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
           <div
             style={{
@@ -267,6 +276,7 @@ export default function AboutPage() {
           >
             {/* Mission Card */}
             <div
+              data-aos="fade-right"
               style={{
                 background: '#F3F5F9',
                 border: '1px solid #D5DBE3',
@@ -302,6 +312,8 @@ export default function AboutPage() {
 
             {/* Vision Card */}
             <div
+              data-aos="fade-left"
+              data-aos-delay="100"
               style={{
                 background: '#F3F5F9',
                 border: '1px solid #D5DBE3',
@@ -341,33 +353,35 @@ export default function AboutPage() {
       {/* 5. Our Approach */}
       <section style={{ background: '#F3F5F9', borderTop: '1px solid #D5DBE3' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
-          <div
-            style={{
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.14em',
-              color: '#1B6F64',
-              marginBottom: '20px'
-            }}
-          >
-            {approach.tag}
-          </div>
+          <div data-aos="fade-up">
+            <div
+              style={{
+                fontSize: '13px',
+                fontWeight: 600,
+                letterSpacing: '0.14em',
+                color: '#1B6F64',
+                marginBottom: '20px'
+              }}
+            >
+              {approach.tag}
+            </div>
 
-          <h2
-            style={{
-              fontFamily: "'Fraunces', Georgia, serif",
-              fontWeight: 600,
-              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.015em',
-              margin: '0 0 clamp(36px, 5vw, 72px) 0',
-              maxWidth: '780px',
-              color: '#14264F',
-              textWrap: 'balance'
-            }}
-          >
-            {approach.title}
-          </h2>
+            <h2
+              style={{
+                fontFamily: "'Fraunces', Georgia, serif",
+                fontWeight: 600,
+                fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
+                lineHeight: 1.2,
+                letterSpacing: '-0.015em',
+                margin: '0 0 clamp(36px, 5vw, 72px) 0',
+                maxWidth: '780px',
+                color: '#14264F',
+                textWrap: 'balance'
+              }}
+            >
+              {approach.title}
+            </h2>
+          </div>
 
           <div
             className="steps"
@@ -381,7 +395,7 @@ export default function AboutPage() {
             {approach.steps.map((step, idx) => {
               const hasLine = idx < approach.steps.length - 1;
               return (
-                <div key={step.num} className="step" style={{ minWidth: 0 }}>
+                <div key={step.num} className="step" data-aos="fade-up" data-aos-delay={idx * 90} style={{ minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '28px' }}>
                     <span
                       style={{
@@ -429,33 +443,35 @@ export default function AboutPage() {
       {/* 6. Our Core Values */}
       <section style={{ background: '#FFFFFF', borderTop: '1px solid #D5DBE3' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
-          <div
-            style={{
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.14em',
-              color: '#1F7A6E',
-              marginBottom: '20px'
-            }}
-          >
-            OUR CORE VALUES
-          </div>
+          <div data-aos="fade-up">
+            <div
+              style={{
+                fontSize: '13px',
+                fontWeight: 600,
+                letterSpacing: '0.14em',
+                color: '#1F7A6E',
+                marginBottom: '20px'
+              }}
+            >
+              OUR CORE VALUES
+            </div>
 
-          <h2
-            style={{
-              fontFamily: "'Fraunces', Georgia, serif",
-              fontWeight: 600,
-              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.015em',
-              margin: '0 0 clamp(36px, 5vw, 72px) 0',
-              maxWidth: '780px',
-              color: '#14264F',
-              textWrap: 'balance'
-            }}
-          >
-            Principles that guide every solution and learning path.
-          </h2>
+            <h2
+              style={{
+                fontFamily: "'Fraunces', Georgia, serif",
+                fontWeight: 600,
+                fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
+                lineHeight: 1.2,
+                letterSpacing: '-0.015em',
+                margin: '0 0 clamp(36px, 5vw, 72px) 0',
+                maxWidth: '780px',
+                color: '#14264F',
+                textWrap: 'balance'
+              }}
+            >
+              Principles that guide every solution and learning path.
+            </h2>
+          </div>
 
           <div
             style={{
@@ -465,9 +481,11 @@ export default function AboutPage() {
               rowGap: '56px'
             }}
           >
-            {coreValues.map((val) => (
+            {coreValues.map((val, idx) => (
               <div
                 key={val.title}
+                data-aos="fade-up"
+                data-aos-delay={(idx % 3) * 80}
                 style={{
                   borderTop: '1px solid #14264F',
                   paddingTop: '28px',
@@ -497,37 +515,41 @@ export default function AboutPage() {
       {/* 7. Why Choose TriCube Digital Solutions? */}
       <section style={{ background: '#14264F', color: '#FFFFFF' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
-          <div
-            style={{
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.14em',
-              color: '#9DB8D9',
-              marginBottom: '20px'
-            }}
-          >
-            WHY CHOOSE TRICUBE
-          </div>
+          <div data-aos="fade-up">
+            <div
+              style={{
+                fontSize: '13px',
+                fontWeight: 600,
+                letterSpacing: '0.14em',
+                color: '#9DB8D9',
+                marginBottom: '20px'
+              }}
+            >
+              WHY CHOOSE TRICUBE
+            </div>
 
-          <h2
-            style={{
-              fontFamily: "'Fraunces', Georgia, serif",
-              fontWeight: 600,
-              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.015em',
-              margin: '0 0 clamp(36px, 5vw, 64px) 0',
-              maxWidth: '780px',
-              textWrap: 'balance'
-            }}
-          >
-            Built for transformation, designed for scale.
-          </h2>
+            <h2
+              style={{
+                fontFamily: "'Fraunces', Georgia, serif",
+                fontWeight: 600,
+                fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
+                lineHeight: 1.2,
+                letterSpacing: '-0.015em',
+                margin: '0 0 clamp(36px, 5vw, 64px) 0',
+                maxWidth: '780px',
+                textWrap: 'balance'
+              }}
+            >
+              Built for transformation, designed for scale.
+            </h2>
+          </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '880px' }}>
             {whyChooseUs.map((reason, idx) => (
               <div
                 key={idx}
+                data-aos="fade-up"
+                data-aos-delay={idx * 70}
                 style={{
                   display: 'flex',
                   alignItems: 'baseline',
@@ -558,7 +580,7 @@ export default function AboutPage() {
       </section>
 
       {/* 8. Let's Build What's Next (CTA) */}
-      <section id="contact" style={{ background: '#1B6F64', color: '#FFFFFF' }}>
+      <section id="contact" style={{ background: '#1B6F64', color: '#FFFFFF', overflowX: 'clip' }}>
         <div
           style={{
             maxWidth: '1240px',
@@ -572,7 +594,7 @@ export default function AboutPage() {
             justifyContent: 'space-between'
           }}
         >
-          <div style={{ flex: '1 1 480px', minWidth: 0, maxWidth: '720px' }}>
+          <div data-aos="fade-right" style={{ flex: '1 1 480px', minWidth: 0, maxWidth: '720px' }}>
             <h2
               style={{
                 fontFamily: "'Fraunces', Georgia, serif",
@@ -592,22 +614,24 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <a
-            className="btnlight"
-            href="/contact"
-            style={{
-              background: '#FFFFFF',
-              color: '#14264F',
-              fontWeight: 600,
-              fontSize: '16px',
-              padding: '0 32px',
-              minHeight: '56px',
-              display: 'inline-flex',
-              alignItems: 'center'
-            }}
-          >
-            {cta.buttonText}
-          </a>
+          <div data-aos="fade-left" data-aos-delay="100">
+            <a
+              className="btnlight"
+              href="/contact"
+              style={{
+                background: '#FFFFFF',
+                color: '#14264F',
+                fontWeight: 600,
+                fontSize: '16px',
+                padding: '0 32px',
+                minHeight: '56px',
+                display: 'inline-flex',
+                alignItems: 'center'
+              }}
+            >
+              {cta.buttonText}
+            </a>
+          </div>
         </div>
       </section>
     </div>

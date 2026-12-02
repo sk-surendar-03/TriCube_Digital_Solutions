@@ -1,9 +1,40 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { statsData } from '../data/stats';
+import CountUp from '../components/ui/CountUp';
 
 export default function ImpactStats() {
+  const sectionRef = useRef(null);
+  const [hasEnteredView, setHasEnteredView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || hasEnteredView) return undefined;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setHasEnteredView(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEnteredView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasEnteredView]);
+
   return (
-    <section aria-label="TriCube at a glance" style={{ background: '#F3F5F9', borderBottom: '1px solid #D5DBE3' }}>
+    <section
+      ref={sectionRef}
+      aria-label="TriCube at a glance"
+      style={{ background: '#F3F5F9', borderBottom: '1px solid #D5DBE3' }}
+    >
       <div
         className="stats"
         style={{
@@ -19,6 +50,8 @@ export default function ImpactStats() {
           <div
             key={stat.label}
             className="stat"
+            data-aos="fade-up"
+            data-aos-delay={index * 70}
             style={{
               padding: '32px 24px',
               borderLeft: index === 0 ? '0' : '1px solid #D5DBE3',
@@ -50,7 +83,7 @@ export default function ImpactStats() {
                 textAlign: 'center'
               }}
             >
-              {stat.value}
+              <CountUp value={stat.value} trigger={hasEnteredView} />
             </div>
           </div>
         ))}

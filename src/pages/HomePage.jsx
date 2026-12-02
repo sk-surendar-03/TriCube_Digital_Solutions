@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Hero from '../sections/Hero';
 import ImpactStats from '../sections/ImpactStats';
 import ServicesPractice from '../sections/ServicesPractice';
@@ -10,11 +10,27 @@ import ClientsMarquee from '../sections/ClientsMarquee';
 import ContactCTA from '../sections/ContactCTA';
 
 export default function HomePage() {
+  const [selectedPracticeIndex, setSelectedPracticeIndex] = useState(0);
+
+  const handleSelectPractice = (index, shouldScroll = true) => {
+    setSelectedPracticeIndex(index);
+    if (shouldScroll) {
+      const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const target = document.getElementById('services');
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    }
+  };
+
   return (
     <main>
-      <Hero />
+      <Hero onSelectPractice={handleSelectPractice} />
       <ImpactStats />
-      <ServicesPractice />
+      <ServicesPractice
+        selectedIndex={selectedPracticeIndex}
+        setSelectedIndex={setSelectedPracticeIndex}
+      />
       <Industries />
       <Approach />
       <CoreExpertise />
