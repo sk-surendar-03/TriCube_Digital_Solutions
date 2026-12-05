@@ -204,8 +204,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div style={{ width: '100%', background: '#FFFFFF' }}>
-      {/* 1. Contact Hero */}
+    <main className="page-cards-main">
+      {/* 1. Contact Hero — matches Homepage hero layout */}
       <section
         id="contact-hero"
         style={{
@@ -214,43 +214,75 @@ export default function ContactPage() {
           backgroundSize: 'cover',
           backgroundPosition: 'center center',
           color: '#FFFFFF',
-          padding: 'clamp(80px, 12vw, 112px) clamp(20px, 4vw, 40px) clamp(56px, 8vw, 96px)',
-          boxSizing: 'border-box',
-          textAlign: 'center',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          isolation: 'isolate',
+          borderRadius: '1.5rem',
+          height: 'calc(100svh - 16px)',
+          minHeight: '600px',
+          display: 'flex',
+          flexDirection: 'column',
+          boxSizing: 'border-box'
         }}
       >
-        {/* Left-heavy overlay: hides embedded image text on the left, reveals contact visuals on the right */}
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(10,22,50,0.96) 0%, rgba(10,22,50,0.92) 30%, rgba(10,22,50,0.60) 55%, rgba(10,22,50,0.38) 100%)', zIndex: 0 }} />
+        {/* Gradient overlay — matches Homepage hero */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to bottom, rgba(15,47,99,0.65), rgba(15,47,99,0.35), rgba(15,47,99,0.75))',
+            pointerEvents: 'none',
+            zIndex: 0
+          }}
+        />
 
-        <div data-aos="fade-up" style={{ maxWidth: '1080px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          {/* Gold Accent Bar */}
-          <div style={{ width: '48px', height: '4px', background: '#C98A1B', margin: '0 auto 24px' }} />
+        {/* Spacer for navbar height */}
+        <div style={{ height: '80px', flexShrink: 0 }} aria-hidden="true" />
 
-          {/* Subtitle / Tag */}
-          <div
-            style={{
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.16em',
-              color: '#8FD8CB',
-              marginBottom: '20px'
-            }}
-          >
-            CONTACT TRICUBE DIGITAL SOLUTIONS
+        {/* Content — pushed to bottom like Homepage hero */}
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'flex-end',
+            padding: 'clamp(32px, 4vw, 56px) clamp(20px, 3vw, 40px) clamp(40px, 5vw, 64px)',
+            boxSizing: 'border-box',
+            maxWidth: '1240px',
+            margin: '0 auto',
+            width: '100%',
+            position: 'relative',
+            zIndex: 1
+          }}
+        >
+          {/* Badge */}
+          <div data-aos="fade-up" style={{
+            fontSize: 'clamp(11px, 1.3vw, 13px)',
+            fontWeight: 600,
+            letterSpacing: '0.22em',
+            textTransform: 'uppercase',
+            color: 'rgba(255,255,255,0.7)',
+            marginBottom: '20px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}>
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#8FD8CB', display: 'inline-block', flexShrink: 0 }} />
+            Contact TriCube Digital Solutions
           </div>
 
           {/* Heading */}
           <h1
+            data-aos="fade-up"
+            data-aos-delay="80"
             style={{
               fontFamily: "'Fraunces', Georgia, serif",
               fontWeight: 600,
-              fontSize: 'clamp(32px, 5vw + 1rem, 52px)',
-              lineHeight: 1.15,
-              letterSpacing: '-0.02em',
-              margin: '0 auto 24px',
-              maxWidth: '880px',
-              color: '#FFFFFF',
+              fontSize: 'clamp(36px, 6.5vw, 68px)',
+              lineHeight: 1.08,
+              letterSpacing: '-0.03em',
+              margin: '0 0 28px',
+              maxWidth: '860px',
               textWrap: 'balance'
             }}
           >
@@ -259,12 +291,14 @@ export default function ContactPage() {
 
           {/* Description */}
           <p
+            data-aos="fade-up"
+            data-aos-delay="140"
             style={{
-              fontSize: 'clamp(16px, 2.5vw, 19px)',
+              fontSize: 'clamp(16px, 2vw, 20px)',
               lineHeight: 1.6,
-              color: '#E3E9F1',
-              maxWidth: '780px',
-              margin: '0 auto',
+              color: 'rgba(255,255,255,0.75)',
+              maxWidth: '680px',
+              margin: 0,
               fontWeight: 400
             }}
           >
@@ -306,8 +340,8 @@ export default function ContactPage() {
             {/* Primary Contact Card */}
             <div
               style={{
-                background: '#FFFFFF',
-                border: '1px solid #D5DBE3',
+                background: '#F4F4F4',
+                borderRadius: '1.5rem',
                 padding: 'clamp(28px, 5vw, 40px) clamp(20px, 5vw, 36px)',
                 boxSizing: 'border-box'
               }}
@@ -436,8 +470,8 @@ export default function ContactPage() {
             {/* What to Expect Card */}
             <div
               style={{
-                background: '#FFFFFF',
-                border: '1px solid #D5DBE3',
+                background: '#F4F4F4',
+                borderRadius: '1.5rem',
                 padding: 'clamp(24px, 5vw, 36px) clamp(20px, 5vw, 36px)',
                 boxSizing: 'border-box'
               }}
@@ -496,7 +530,8 @@ export default function ContactPage() {
             data-aos-delay="100"
             style={{
               background: '#FFFFFF',
-              border: '1px solid #D5DBE3',
+              borderRadius: '1.5rem',
+              boxShadow: '0 25px 90px rgba(0,0,0,0.12)',
               padding: 'clamp(28px, 5vw, 44px) clamp(20px, 5vw, 40px)',
               boxSizing: 'border-box'
             }}
@@ -594,7 +629,7 @@ export default function ContactPage() {
             )}
 
             {/* Form */}
-            <form onSubmit={handleSubmit} noValidate>
+            <form className="contact-form" onSubmit={handleSubmit} noValidate>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
                 {/* Row 1: Full Name and Email Address */}
                 <div className="contact-form-row">
@@ -976,9 +1011,10 @@ export default function ContactPage() {
                     style={{
                       width: '100%',
                       minHeight: '54px',
-                      background: '#14264F',
+                      background: '#1F7A6E',
                       color: '#FFFFFF',
                       border: 'none',
+                      borderRadius: '100px',
                       fontSize: '16px',
                       fontWeight: 600,
                       letterSpacing: '0.02em',
@@ -987,13 +1023,14 @@ export default function ContactPage() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: '10px',
+                      padding: '14px 36px',
                       transition: 'background-color 0.2s ease, transform 0.1s ease'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = '#1F7A6E';
+                      e.currentTarget.style.backgroundColor = '#1B6F64';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = '#14264F';
+                      e.currentTarget.style.backgroundColor = '#1F7A6E';
                     }}
                   >
                     <span>Prepare Enquiry Email</span>
@@ -1018,6 +1055,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

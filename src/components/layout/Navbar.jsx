@@ -11,10 +11,11 @@ const SECTION_HASHES = ['#services', '#industries', '#approach'];
 export default function Navbar() {
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const isOverlay = ['/', '/about', '/contact', '/privacy-policy'].includes(location.pathname);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Helper for hash links depending on whether user is on homepage or /about
   const getNavHref = (hash) => (isHome ? hash : `/${hash}`);
 
   const navItems = useMemo(
@@ -27,7 +28,15 @@ export default function Navbar() {
     [isHome]
   );
 
-  // Sync active section from URL hash or homepage scroll position
+  // Track scroll for overlay → solid transition
+  useEffect(() => {
+    if (!isOverlay) return undefined;
+    const handleScroll = () => setScrolled(window.scrollY > 60);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isOverlay]);
+
   useEffect(() => {
     if (!isHome) {
       setActiveSection(null);
@@ -75,86 +84,92 @@ export default function Navbar() {
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
 
-  // Close menu on route change
   useEffect(() => {
     setIsMenuOpen(false);
   }, [location.pathname, location.hash]);
 
-  // Close menu on Escape key press
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setIsMenuOpen(false);
-      }
+      if (e.key === 'Escape') setIsMenuOpen(false);
     };
-    if (isMenuOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    if (isMenuOpen) window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMenuOpen]);
 
-  // Lock background body scroll when mobile menu is open
   useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
   }, [isMenuOpen]);
+
+  // Overlay mode: transparent when at top of homepage hero, solid when scrolled
+  const headerBg = isOverlay
+    ? (scrolled ? 'rgba(14,28,58,0.92)' : 'transparent')
+    : '#FFFFFF';
+  const headerBorder = isOverlay ? 'none' : '1px solid #D5DBE3';
+  const textColor = isOverlay ? '#FFFFFF' : '#14264F';
+  const logoSubColor = isOverlay ? 'rgba(255,255,255,0.75)' : '#1B6F64';
+  const burgerBg = isOverlay
+    ? 'rgba(255,255,255,0.15)'
+    : (isMenuOpen ? '#F1F5F9' : '#FFFFFF');
+  const burgerBorder = isOverlay ? 'none' : '1px solid #D5DBE3';
+  const burgerStroke = isOverlay ? '#FFFFFF' : '#14264F';
+  const contactBtnBg = isOverlay ? 'rgba(255,255,255,0.15)' : '#14264F';
+  const contactBtnColor = '#FFFFFF';
+  const contactBtnBorder = isOverlay ? '1px solid rgba(255,255,255,0.4)' : 'none';
 
   return (
     <>
-      {/* Top Utility Bar */}
-      <div style={{ background: '#14264F', color: '#C9D2DE', fontSize: '13px' }}>
-        <div className="utility-bar-inner">
-          <div className="utility-nav-links" style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-            <Link to="/about" style={{ color: location.pathname === '/about' ? '#FFFFFF' : '#C9D2DE', textDecoration: 'none' }}>
-              About
-            </Link>
-            <Link to="/contact" style={{ color: location.pathname === '/contact' ? '#FFFFFF' : '#C9D2DE', textDecoration: 'none' }}>
-              Contact
-            </Link>
-          </div>
-          <div className="utility-contact-info" style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <a
-              href="mailto:contact@tricubedigitalsolutions.com"
-              className="utility-email"
-              style={{
-                color: '#C9D2DE',
-                textDecoration: 'none',
-                whiteSpace: 'nowrap',
-                transition: 'color 0.15s ease'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = '#C9D2DE')}
-            >
-              contact@tricubedigitalsolutions.com
-            </a>
-            <span
-              className="utility-location"
-              style={{
-                color: '#8E9EB5',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              Salem, Tamil Nadu, India
-            </span>
+      {/* Utility Bar — hidden on homepage to match Baseline (nav inside hero) */}
+      {!isOverlay && (
+        <div style={{ background: '#14264F', color: '#C9D2DE', fontSize: '13px' }}>
+          <div className="utility-bar-inner">
+            <div className="utility-nav-links" style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+              <Link to="/about" style={{ color: location.pathname === '/about' ? '#FFFFFF' : '#C9D2DE', textDecoration: 'none' }}>
+                About
+              </Link>
+              <Link to="/contact" style={{ color: location.pathname === '/contact' ? '#FFFFFF' : '#C9D2DE', textDecoration: 'none' }}>
+                Contact
+              </Link>
+            </div>
+            <div className="utility-contact-info" style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+              <a
+                href="mailto:contact@tricubedigitalsolutions.com"
+                className="utility-email"
+                style={{ color: '#C9D2DE', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'color 0.15s ease' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '#C9D2DE')}
+              >
+                contact@tricubedigitalsolutions.com
+              </a>
+              <span className="utility-location" style={{ color: '#8E9EB5', whiteSpace: 'nowrap' }}>
+                Salem, Tamil Nadu, India
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Main Header & Navigation */}
-      <header style={{ borderBottom: '1px solid #D5DBE3', background: '#FFFFFF', position: 'relative', zIndex: 100 }}>
+      {/* Main Header */}
+      <header
+        style={{
+          borderBottom: headerBorder,
+          background: headerBg,
+          position: isOverlay ? 'absolute' : 'relative',
+          top: isOverlay ? 0 : undefined,
+          left: isOverlay ? 0 : undefined,
+          width: isOverlay ? '100%' : undefined,
+          zIndex: 200,
+          transition: isOverlay ? 'background 0.3s ease' : undefined,
+          backdropFilter: isOverlay && scrolled ? 'blur(14px)' : undefined
+        }}
+      >
         <div
           style={{
             maxWidth: '1240px',
             margin: '0 auto',
-            padding: '0 40px',
+            padding: isOverlay ? '0 clamp(20px, 3vw, 40px)' : '0 40px',
             boxSizing: 'border-box',
-            minHeight: '84px',
+            minHeight: isOverlay ? '80px' : '84px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -165,23 +180,22 @@ export default function Navbar() {
           <Link
             aria-label="TriCube Digital Solutions home"
             to="/"
-            style={{ display: 'flex', alignItems: 'center', gap: '14px', color: '#14264F' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '14px', color: textColor }}
           >
             <img
               alt="TriCube Digital Solutions Logo"
-              height="61"
               src="/assets/logo.png"
-              style={{ display: 'block', width: '54px', height: 'auto' }}
-              width="54"
+              style={{ display: 'block', width: '44px', height: 'auto' }}
+              width="44"
             />
             <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
               <span
                 style={{
                   fontFamily: "'Fraunces', Georgia, serif",
                   fontWeight: 600,
-                  fontSize: '28px',
+                  fontSize: '26px',
                   letterSpacing: '0.03em',
-                  color: '#14264F'
+                  color: textColor
                 }}
               >
                 TRICUBE
@@ -189,11 +203,11 @@ export default function Navbar() {
               <span
                 style={{
                   fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
-                  fontSize: '10.5px',
+                  fontSize: '10px',
                   fontWeight: 600,
                   letterSpacing: '0.2em',
-                  color: '#1B6F64',
-                  marginTop: '4px'
+                  color: logoSubColor,
+                  marginTop: '3px'
                 }}
               >
                 DIGITAL SOLUTIONS
@@ -209,7 +223,7 @@ export default function Navbar() {
               activeHref={activeHref}
               linkComponent={RouterLink}
               onItemClick={handlePillClick}
-              theme="light"
+              theme={isOverlay ? 'dark' : 'light'}
               surface="solid"
               itemStyle="plain"
               hoverEffect="fill"
@@ -217,37 +231,40 @@ export default function Navbar() {
               size="md"
               collapse="never"
               intro={false}
-              barColor="#F3F5F9"
-              borderColor="#D5DBE3"
-              textColor="#14264F"
-              highlightColor="#14264F"
+              barColor={isOverlay ? 'rgba(255,255,255,0.1)' : '#F3F5F9'}
+              borderColor={isOverlay ? 'rgba(255,255,255,0.2)' : '#D5DBE3'}
+              textColor={isOverlay ? 'rgba(255,255,255,0.9)' : '#14264F'}
+              highlightColor={isOverlay ? 'rgba(255,255,255,0.2)' : '#14264F'}
               highlightTextColor="#FFFFFF"
-              dotColor="#1B6F64"
+              dotColor={isOverlay ? '#8FD8CB' : '#1B6F64'}
               ariaLabel="Primary"
             />
           </div>
 
-          {/* Header Action & Hamburger Toggle */}
+          {/* Header Actions */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <Link
               className="btn desktop-contact-btn"
               to="/contact"
               aria-current={location.pathname === '/contact' ? 'page' : undefined}
               style={{
-                background: location.pathname === '/contact' ? '#1B6F64' : '#14264F',
-                color: '#FFFFFF',
+                background: contactBtnBg,
+                color: contactBtnColor,
+                border: contactBtnBorder,
                 fontWeight: 600,
-                fontSize: '15px',
-                padding: '0 24px',
-                minHeight: '46px',
+                fontSize: '14px',
+                padding: '0 20px',
+                minHeight: '42px',
                 display: 'inline-flex',
-                alignItems: 'center'
+                alignItems: 'center',
+                borderRadius: isOverlay ? '62.5rem' : '0',
+                letterSpacing: isOverlay ? '0.04em' : undefined,
+                backdropFilter: isOverlay ? 'blur(8px)' : undefined
               }}
             >
               Contact us
             </Link>
 
-            {/* Mobile Hamburger Button */}
             <button
               type="button"
               className="mobile-menu-toggle"
@@ -256,24 +273,26 @@ export default function Navbar() {
               aria-controls="mobile-nav-panel"
               onClick={toggleMenu}
               style={{
-                background: isMenuOpen ? '#F1F5F9' : '#FFFFFF',
-                border: '1px solid #D5DBE3',
+                background: burgerBg,
+                border: burgerBorder,
                 padding: '10px',
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                color: '#14264F',
-                minHeight: '46px',
-                minWidth: '46px',
-                boxSizing: 'border-box'
+                color: textColor,
+                minHeight: '42px',
+                minWidth: '42px',
+                boxSizing: 'border-box',
+                borderRadius: isOverlay ? '50%' : '0',
+                backdropFilter: isOverlay ? 'blur(12px)' : undefined
               }}
             >
               <svg
-                width="24"
-                height="24"
+                width="22"
+                height="22"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#14264F"
+                stroke={burgerStroke}
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -297,10 +316,9 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer & Backdrop */}
+      {/* Mobile Navigation Drawer */}
       {isMenuOpen && (
         <>
-          {/* Overlay Backdrop */}
           <div
             aria-hidden="true"
             onClick={closeMenu}
@@ -312,7 +330,6 @@ export default function Navbar() {
             }}
           />
 
-          {/* Drawer Panel */}
           <aside
             id="mobile-nav-panel"
             aria-label="Mobile Navigation"
@@ -322,13 +339,14 @@ export default function Navbar() {
               right: 0,
               bottom: 0,
               width: 'min(320px, 85vw)',
-              background: '#FFFFFF',
+              background: '#14264F',
               zIndex: 9999,
               boxShadow: '-4px 0 24px rgba(20, 38, 79, 0.18)',
               display: 'flex',
               flexDirection: 'column',
               boxSizing: 'border-box',
-              overflowY: 'auto'
+              overflowY: 'auto',
+              color: '#FFFFFF'
             }}
           >
             {/* Drawer Header */}
@@ -338,8 +356,7 @@ export default function Navbar() {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 padding: '20px 24px',
-                borderBottom: '1px solid #D5DBE3',
-                background: '#F8FAFC'
+                borderBottom: '1px solid rgba(255,255,255,0.15)'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -348,14 +365,14 @@ export default function Navbar() {
                   alt="TriCube"
                   width="26"
                   height="30"
-                  style={{ display: 'block', width: '26px', height: 'auto' }}
+                  style={{ display: 'block', width: '26px', height: 'auto', filter: 'brightness(0) invert(1)' }}
                 />
                 <span
                   style={{
                     fontFamily: "'Fraunces', Georgia, serif",
                     fontWeight: 600,
                     fontSize: '18px',
-                    color: '#14264F'
+                    color: '#FFFFFF'
                   }}
                 >
                   TRICUBE
@@ -366,11 +383,12 @@ export default function Navbar() {
                 onClick={closeMenu}
                 aria-label="Close navigation menu"
                 style={{
-                  background: 'transparent',
+                  background: 'rgba(255,255,255,0.15)',
                   border: 'none',
+                  borderRadius: '50%',
                   padding: '8px',
                   cursor: 'pointer',
-                  color: '#14264F',
+                  color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -378,17 +396,7 @@ export default function Navbar() {
                   minHeight: '40px'
                 }}
               >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#14264F"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
                   <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
@@ -405,88 +413,65 @@ export default function Navbar() {
                 flex: 1
               }}
             >
-              <Link
-                to={getNavHref('#services')}
-                onClick={closeMenu}
-                style={{
-                  fontSize: '16px',
-                  fontWeight: 600,
-                  color: isHome && activeSection === '#services' ? '#1B6F64' : '#14264F',
-                  textDecoration: 'none',
-                  padding: '12px 14px',
-                  borderBottom: '1px solid #F1F5F9'
-                }}
-              >
-                Services
-              </Link>
-              <Link
-                to={getNavHref('#industries')}
-                onClick={closeMenu}
-                style={{
-                  fontSize: '16px',
-                  fontWeight: 600,
-                  color: isHome && activeSection === '#industries' ? '#1B6F64' : '#14264F',
-                  textDecoration: 'none',
-                  padding: '12px 14px',
-                  borderBottom: '1px solid #F1F5F9'
-                }}
-              >
-                Industries
-              </Link>
-              <Link
-                to={getNavHref('#approach')}
-                onClick={closeMenu}
-                style={{
-                  fontSize: '16px',
-                  fontWeight: 600,
-                  color: isHome && activeSection === '#approach' ? '#1B6F64' : '#14264F',
-                  textDecoration: 'none',
-                  padding: '12px 14px',
-                  borderBottom: '1px solid #F1F5F9'
-                }}
-              >
-                How We Work
-              </Link>
-              <Link
-                to="/about"
-                onClick={closeMenu}
-                aria-current={location.pathname === '/about' ? 'page' : undefined}
-                style={{
-                  fontSize: '16px',
-                  fontWeight: 600,
-                  color: location.pathname === '/about' ? '#1B6F64' : '#14264F',
-                  textDecoration: 'none',
-                  padding: '12px 14px',
-                  borderBottom: '1px solid #F1F5F9'
-                }}
-              >
-                About
-              </Link>
+              {[
+                { label: 'Services', href: getNavHref('#services') },
+                { label: 'Industries', href: getNavHref('#industries') },
+                { label: 'How We Work', href: getNavHref('#approach') },
+                { label: 'About', href: '/about' }
+              ].map((item) => (
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  onClick={closeMenu}
+                  style={{
+                    fontSize: '20px',
+                    fontWeight: 500,
+                    letterSpacing: '-0.03em',
+                    color: 'rgba(255,255,255,0.9)',
+                    textDecoration: 'none',
+                    padding: '14px 4px',
+                    borderBottom: '1px solid rgba(255,255,255,0.1)',
+                    transition: 'color 0.2s ease'
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.9)')}
+                >
+                  {item.label}
+                </Link>
+              ))}
 
-              <div style={{ marginTop: '24px', paddingTop: '16px' }}>
+              <div style={{ marginTop: '28px' }}>
                 <Link
                   to="/contact"
                   onClick={closeMenu}
-                  aria-current={location.pathname === '/contact' ? 'page' : undefined}
                   style={{
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    background: location.pathname === '/contact' ? '#1B6F64' : '#14264F',
-                    color: '#FFFFFF',
+                    background: '#FFFFFF',
+                    color: '#14264F',
                     fontWeight: 600,
                     fontSize: '15px',
                     minHeight: '48px',
                     textDecoration: 'none',
                     boxSizing: 'border-box',
-                    letterSpacing: '0.02em',
+                    letterSpacing: '0.04em',
+                    padding: '0 28px',
+                    borderRadius: '62.5rem',
                     width: '100%'
                   }}
                 >
-                  Contact Us
+                  Contact Us →
                 </Link>
               </div>
             </nav>
+
+            {/* Drawer Bottom */}
+            <div style={{ padding: '20px 24px', borderTop: '1px solid rgba(255,255,255,0.15)', fontSize: '13px', color: 'rgba(255,255,255,0.6)' }}>
+              <a href="mailto:contact@tricubedigitalsolutions.com" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>
+                contact@tricubedigitalsolutions.com
+              </a>
+            </div>
           </aside>
         </>
       )}

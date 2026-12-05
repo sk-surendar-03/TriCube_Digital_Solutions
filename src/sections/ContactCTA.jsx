@@ -22,8 +22,8 @@ export default function ContactCTA() {
             style={{
               fontFamily: "'Fraunces', Georgia, serif",
               fontWeight: 600,
-              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-              lineHeight: 1.2,
+              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 40px)',
+              lineHeight: 1.15,
               letterSpacing: '-0.015em',
               margin: '0 0 16px 0',
               color: '#FFFFFF',

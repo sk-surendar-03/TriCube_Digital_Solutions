@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { findServiceIndexByQuery } from '../data/services';
+import TextType from '../components/ui/TextType';
 
 export default function Hero({ onSelectPractice }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -14,7 +15,6 @@ export default function Hero({ onSelectPractice }) {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const handleChange = (e) => setPrefersReducedMotion(e.matches);
-
     setPrefersReducedMotion(mediaQuery.matches);
     if (mediaQuery.addEventListener) {
       mediaQuery.addEventListener('change', handleChange);
@@ -27,7 +27,6 @@ export default function Hero({ onSelectPractice }) {
   useEffect(() => {
     const video = videoRef.current;
     if (!video || prefersReducedMotion || videoError) return;
-
     video.muted = true;
     video.defaultMuted = true;
     const playPromise = video.play?.();
@@ -36,9 +35,16 @@ export default function Hero({ onSelectPractice }) {
     }
   }, [prefersReducedMotion, videoError]);
 
+  const handleScrollDown = () => {
+    const target = document.getElementById('about');
+    if (target) {
+      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+  };
+
   const quickJumpTags = [
-    { label: 'Cloud and Infrastructure', index: 0 },
-    { label: 'Data and AI', index: 1 },
+    { label: 'Cloud & Infrastructure', index: 0 },
+    { label: 'Data & AI', index: 1 },
     { label: 'Cybersecurity', index: 3 },
     { label: 'Training courses', index: 6 }
   ];
@@ -47,17 +53,13 @@ export default function Hero({ onSelectPractice }) {
     e.preventDefault();
     const query = searchTerm.trim();
     if (!query) return;
-
     const matchedIndex = findServiceIndexByQuery(query);
     if (matchedIndex !== -1 && onSelectPractice) {
       onSelectPractice(matchedIndex, true);
     } else {
-      // Unmatched search query: navigate smoothly without altering category
-      const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pref = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const target = document.getElementById('services');
-      if (target) {
-        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      }
+      if (target) target.scrollIntoView({ behavior: pref ? 'auto' : 'smooth' });
     }
   };
 
@@ -66,20 +68,31 @@ export default function Hero({ onSelectPractice }) {
     if (onSelectPractice) {
       onSelectPractice(index, true);
     } else {
-      const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pref = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const target = document.getElementById('services');
-      if (target) {
-        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      }
+      if (target) target.scrollIntoView({ behavior: pref ? 'auto' : 'smooth' });
     }
   };
 
   return (
-    <section id="top" style={{ position: 'relative', background: '#14264F', color: '#FFFFFF', overflow: 'hidden' }}>
-      {/* Background fallback color layer */}
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: '#14264F', zIndex: 0 }}></div>
+    <section
+      id="top"
+      style={{
+        position: 'relative',
+        background: '#14264F',
+        color: '#FFFFFF',
+        overflow: 'hidden',
+        isolation: 'isolate',
+        borderRadius: '1.5rem',
+        height: 'calc(100svh - 16px)',
+        minHeight: '600px',
+        display: 'flex',
+        flexDirection: 'column'
+      }}
+    >
+      {/* Background */}
+      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: '#14264F', zIndex: -2 }} />
 
-      {/* Background visual layer: static poster for reduced motion / error fallback, looping HD video otherwise */}
       {prefersReducedMotion || videoError ? (
         <img
           alt=""
@@ -87,13 +100,13 @@ export default function Hero({ onSelectPractice }) {
           src="/assets/hero-poster.jpg"
           style={{
             position: 'absolute',
-            inset: 0,
+            inset: '-16% 0',
+            height: '132%',
             width: '100%',
-            height: '100%',
             objectFit: 'cover',
             objectPosition: 'center center',
             pointerEvents: 'none',
-            zIndex: 0
+            zIndex: -2
           }}
         />
       ) : (
@@ -110,163 +123,285 @@ export default function Hero({ onSelectPractice }) {
           preload="metadata"
           style={{
             position: 'absolute',
-            inset: 0,
+            inset: '-16% 0',
+            height: '132%',
             width: '100%',
-            height: '100%',
             objectFit: 'cover',
-            objectPosition: 'center center',
+            objectPosition: '50% 40%',
             pointerEvents: 'none',
-            zIndex: 0
+            zIndex: -2
           }}
         >
           <source onError={() => setVideoError(true)} src="/assets/hero-video.mp4" type="video/mp4" />
         </video>
       )}
 
-      {/* Brand navy-to-teal gradient overlay for white text legibility */}
+      {/* Overlay — gradient top-to-bottom matching Baseline */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
-          background:
-            'radial-gradient(ellipse at 50% 42%, rgba(20, 38, 79, 0.38) 0%, rgba(12, 24, 54, 0.62) 100%), linear-gradient(135deg, rgba(20, 38, 79, 0.78) 0%, rgba(12, 24, 54, 0.68) 55%, rgba(31, 122, 110, 0.52) 100%)',
+          background: 'linear-gradient(to bottom, rgba(15,47,99,0.65), rgba(15,47,99,0.35), rgba(15,47,99,0.75))',
           pointerEvents: 'none',
-          zIndex: 0
+          zIndex: -1
         }}
-      ></div>
+      />
 
-      {/* Hero Content Container */}
+      {/* Spacer for the absolute navbar height */}
+      <div style={{ height: '80px', flexShrink: 0 }} aria-hidden="true" />
+
+      {/* Hero Content — Baseline layout: all content at bottom of full-screen hero */}
       <div
         style={{
-          position: 'relative',
-          zIndex: 1,
-          maxWidth: '1240px',
-          margin: '0 auto',
-          padding: 'clamp(80px, 12vw, 120px) clamp(20px, 4vw, 40px) clamp(64px, 8vw, 96px)',
-          boxSizing: 'border-box',
+          flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          textAlign: 'center',
-          minHeight: '640px',
-          justifyContent: 'center'
+          justifyContent: 'flex-end',
+          padding: 'clamp(32px, 4vw, 48px) clamp(20px, 3vw, 40px) clamp(40px, 5vw, 64px)',
+          boxSizing: 'border-box',
+          maxWidth: '1240px',
+          margin: '0 auto',
+          width: '100%',
+          position: 'relative',
+          zIndex: 1,
+          gap: 'clamp(28px, 4vw, 48px)'
         }}
       >
-        {/* Accent Bar */}
-        <div data-aos="fade-up" style={{ width: '48px', height: '4px', background: '#C98A1B', marginBottom: '28px' }}></div>
-
-        {/* Category Header */}
-        <div data-aos="fade-up" data-aos-delay="50" style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.16em', color: '#8FD8CB', marginBottom: '24px' }}>
-          TECHNOLOGY CONSULTING AND ENGINEERING
-        </div>
-
-        {/* Main Hero Headline */}
-        <h1
-          data-aos="fade-up"
-          data-aos-delay="100"
-          style={{
-            fontFamily: "'Fraunces', Georgia, serif",
+        {/* Badge + headline — pushed to bottom by justifyContent: flex-end */}
+        <div>
+          <div data-aos="fade-up" style={{
+            fontSize: 'clamp(11px, 1.3vw, 13px)',
             fontWeight: 600,
-            fontSize: 'clamp(32px, 5.5vw + 1rem, 64px)',
-            lineHeight: 1.12,
-            letterSpacing: '-0.02em',
-            margin: '0 0 28px 0',
-            maxWidth: '1000px',
-            textWrap: 'balance'
-          }}
-        >
-          Technology that keeps large organisations running, and moving forward.
-        </h1>
-
-        {/* Subtitle */}
-        <p data-aos="fade-up" data-aos-delay="150" style={{ fontSize: 'clamp(16px, 2.5vw, 20px)', lineHeight: 1.6, color: '#E3E9F1', margin: '0 0 48px 0', maxWidth: '720px' }}>
-          We design, build and operate the systems that enterprises depend on, in every market where our clients work.
-        </p>
-
-        {/* Interactive Search Card */}
-        <div
-          data-aos="zoom-in"
-          data-aos-delay="200"
-          style={{
-            width: '100%',
-            maxWidth: '880px',
-            background: '#FFFFFF',
-            color: '#14264F',
-            textAlign: 'left',
-            padding: 'clamp(20px, 4vw, 28px)',
-            boxSizing: 'border-box'
-          }}
-        >
-          <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.12em', color: '#1B6F64', marginBottom: '12px' }}>
-            FIND WHAT YOU NEED
+            letterSpacing: '0.22em',
+            textTransform: 'uppercase',
+            color: 'rgba(255,255,255,0.7)',
+            marginBottom: '20px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}>
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#8FD8CB', display: 'inline-block', flexShrink: 0 }} />
+            Technology Consulting and Engineering
           </div>
 
-          <form onSubmit={handleSearchSubmit} style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-            <input
-              aria-label="Search services and industries"
-              placeholder="Search services and industries"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              style={{
-                flex: '1 1 320px',
-                minWidth: 0,
-                boxSizing: 'border-box',
-                minHeight: '52px',
-                padding: '0 16px',
-                fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
-                fontSize: '16px',
-                color: '#14264F',
-                border: '1px solid #9AA7B8',
-                background: '#FFFFFF'
-              }}
-              type="search"
+          <h1
+            data-aos="fade-up"
+            data-aos-delay="80"
+            style={{
+              fontFamily: "'Fraunces', Georgia, serif",
+              fontWeight: 600,
+              fontSize: 'clamp(36px, 6.5vw, 80px)',
+              lineHeight: 0.9,
+              letterSpacing: '-0.03em',
+              margin: 0,
+              maxWidth: '900px',
+              textTransform: 'uppercase'
+            }}
+          >
+            <TextType
+              as="span"
+              text={["Technology that keeps organisations running, and moving forward."]}
+              typingSpeed={75}
+              pauseDuration={1500}
+              deletingSpeed={50}
+              deleteMode="backspace"
+              typeEffect="fade"
+              mistakes={0.2}
+              cursorStyle="bar"
+              cursorGlide
+              showCursor
+              style={{ display: 'inline' }}
             />
-            <button
-              className="btn"
-              style={{
-                background: '#14264F',
-                color: '#FFFFFF',
-                fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
-                fontWeight: 600,
-                fontSize: '16px',
-                padding: '0 32px',
-                minHeight: '52px',
-                border: 0,
-                cursor: 'pointer'
-              }}
-              type="submit"
-            >
-              Search
-            </button>
-          </form>
+          </h1>
+        </div>
 
-          {/* Quick-Jump Category Tags */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '18px' }}>
-            {quickJumpTags.map((tag) => (
-              <a
-                key={tag.label}
-                href="#services"
-                onClick={(e) => handleTagClick(e, tag.index)}
+        {/* Bottom row — tagline + search card (matching Baseline hero-bottom) */}
+        <div
+          data-aos="fade-up"
+          data-aos-delay="160"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '24px',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between'
+          }}
+        >
+          {/* Tagline */}
+          <div style={{
+            fontSize: 'clamp(18px, 2.8vw, 32px)',
+            lineHeight: 1.0,
+            letterSpacing: '-0.04em',
+            textTransform: 'uppercase',
+            color: 'rgba(255,255,255,0.85)',
+            fontWeight: 500,
+            flex: '1 1 240px',
+            minWidth: 0
+          }}>
+            <div>Build it right.</div>
+            <div>Deliver on time.</div>
+          </div>
+
+          {/* Search / CTA card */}
+          <div
+            style={{
+              flex: '2 1 420px',
+              maxWidth: '560px',
+              background: 'rgba(255,255,255,0.1)',
+              border: '1px solid rgba(255,255,255,0.15)',
+              borderRadius: '1.5rem',
+              padding: 'clamp(16px, 3vw, 24px)',
+              backdropFilter: 'blur(14px)',
+              boxSizing: 'border-box'
+            }}
+          >
+            <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', color: 'rgba(255,255,255,0.65)', marginBottom: '12px', textTransform: 'uppercase' }}>
+              Find what you need
+            </div>
+
+            <form onSubmit={handleSearchSubmit} style={{ display: 'flex', gap: '10px' }}>
+              <input
+                aria-label="Search services and industries"
+                placeholder="Search services and industries"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
                 style={{
-                  border: '1px solid #9AA7B8',
-                  color: '#14264F',
-                  fontSize: '14px',
-                  fontWeight: 500,
+                  flex: 1,
+                  minWidth: 0,
+                  boxSizing: 'border-box',
+                  minHeight: '48px',
                   padding: '0 14px',
-                  minHeight: '44px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  cursor: 'pointer',
-                  textDecoration: 'none'
+                  fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
+                  fontSize: '14px',
+                  color: '#14264F',
+                  border: '1px solid rgba(255,255,255,0.3)',
+                  background: '#FFFFFF',
+                  borderRadius: '0.75rem'
                 }}
+                type="search"
+              />
+              <button
+                style={{
+                  background: '#FFFFFF',
+                  color: '#14264F',
+                  fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
+                  fontWeight: 600,
+                  fontSize: '14px',
+                  padding: '0 20px',
+                  minHeight: '48px',
+                  border: 0,
+                  cursor: 'pointer',
+                  borderRadius: '0.75rem',
+                  whiteSpace: 'nowrap'
+                }}
+                type="submit"
               >
-                {tag.label}
-              </a>
-            ))}
+                Search →
+              </button>
+            </form>
+
+            {/* Quick-jump tags */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '14px' }}>
+              {quickJumpTags.map((tag) => (
+                <a
+                  key={tag.label}
+                  href="#services"
+                  onClick={(e) => handleTagClick(e, tag.index)}
+                  style={{
+                    border: '1px solid rgba(255,255,255,0.3)',
+                    color: 'rgba(255,255,255,0.9)',
+                    fontSize: '12px',
+                    fontWeight: 500,
+                    padding: '6px 12px',
+                    borderRadius: '62.5rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    cursor: 'pointer',
+                    textDecoration: 'none',
+                    transition: 'background 0.2s ease, border-color 0.2s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
+                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.6)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = 'transparent';
+                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
+                  }}
+                >
+                  {tag.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Scroll Indicator — bottom-center of hero */}
+      <button
+        type="button"
+        className="scroll-indicator"
+        onClick={handleScrollDown}
+        aria-label="Scroll down to explore"
+        style={{
+          position: 'absolute',
+          bottom: '28px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 2,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '10px',
+          cursor: 'pointer',
+          background: 'none',
+          border: 'none',
+          padding: '8px 12px',
+          color: 'rgba(255,255,255,0.75)',
+          fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
+          fontSize: '10px',
+          fontWeight: 600,
+          letterSpacing: '0.2em',
+          textTransform: 'uppercase',
+          userSelect: 'none',
+          WebkitTapHighlightColor: 'transparent'
+        }}
+        onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,1)')}
+        onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.75)')}
+      >
+        Scroll to explore
+
+        {/* Mouse shape */}
+        <span
+          aria-hidden="true"
+          style={{
+            display: 'block',
+            width: '24px',
+            height: '38px',
+            border: '2px solid rgba(255,255,255,0.65)',
+            borderRadius: '12px',
+            position: 'relative',
+            flexShrink: 0
+          }}
+        >
+          {/* Scroll dot */}
+          <span
+            className="scroll-indicator__dot"
+            style={{
+              display: 'block',
+              width: '4px',
+              height: '7px',
+              background: 'rgba(255,255,255,0.9)',
+              borderRadius: '2px',
+              position: 'absolute',
+              top: '5px',
+              left: '50%',
+              marginLeft: '-2px'
+            }}
+          />
+        </span>
+      </button>
     </section>
   );
 }

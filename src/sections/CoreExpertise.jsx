@@ -2,63 +2,62 @@ import React from 'react';
 
 export default function CoreExpertise() {
   return (
-    <section id="expertise" style={{ background: '#F3F5F9', borderTop: '1px solid #D5DBE3', overflowX: 'clip' }}>
-      <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
-        <div data-aos="fade-up">
-          <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '20px' }}>
-            OUR CORE EXPERTISE
-          </div>
+    <section
+      id="expertise"
+      style={{
+        background: '#FFFFFF',
+        borderRadius: '1.5rem',
+        padding: 'clamp(40px, 5vw, 64px) clamp(20px, 3vw, 40px)',
+        boxSizing: 'border-box',
+        overflowX: 'clip',
+        marginTop: '12px'
+      }}
+    >
+      <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
 
-          <h2
-            style={{
-              fontFamily: "'Fraunces', Georgia, serif",
-              fontWeight: 600,
-              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.015em',
-              margin: '0 0 clamp(36px, 5vw, 72px) 0',
-              maxWidth: '780px',
-              color: '#14264F',
-              textWrap: 'balance'
-            }}
-          >
-            Technology solutions and practical learning for a digital future.
-          </h2>
-        </div>
+        {/* Two-column: intro left | two capability cards right */}
+        <div className="coregrid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '48px', alignItems: 'end' }}>
 
-        <div className="coregrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
-          {/* Pillar 1: Software Development */}
-          <div data-aos="fade-right" data-aos-delay="60" className="core core-a" style={{ padding: '0 56px 0 0', minWidth: 0, boxSizing: 'border-box' }}>
-            <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '20px' }}>
-              01 &nbsp;SOFTWARE DEVELOPMENT
+          {/* Intro column */}
+          <div data-aos="fade-right" data-aos-delay="60" className="core core-a" style={{ minWidth: 0 }}>
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              fontSize: '12px',
+              fontWeight: 500,
+              letterSpacing: '0.22em',
+              textTransform: 'uppercase',
+              color: '#6B7A8E',
+              marginBottom: '16px'
+            }}>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#1F7A6E', display: 'inline-block' }} />
+              Our Core Expertise
             </div>
-            <h3
+
+            <h2
               style={{
                 fontFamily: "'Fraunces', Georgia, serif",
                 fontWeight: 600,
-                fontSize: 'clamp(22px, 3vw, 28px)',
-                lineHeight: 1.25,
-                letterSpacing: '-0.01em',
-                color: '#14264F',
-                margin: '0 0 32px 0',
-                maxWidth: '460px',
-                textWrap: 'balance'
+                fontSize: 'clamp(26px, 3.5vw, 44px)',
+                lineHeight: 1.05,
+                letterSpacing: '-0.03em',
+                margin: '0 0 24px 0',
+                color: '#14264F'
               }}
             >
-              Building reliable digital products, business applications and custom software solutions.
-            </h3>
+              Technology solutions and practical learning<br />for a digital future.
+            </h2>
 
-            <div style={{ borderTop: '1px solid #14264F', maxWidth: '460px' }}>
-              <div style={{ padding: '18px 0', borderBottom: '1px solid #C4CAD6', fontSize: 'clamp(15px, 2vw, 17px)', fontWeight: 500, color: '#14264F' }}>
-                Digital products
-              </div>
-              <div style={{ padding: '18px 0', borderBottom: '1px solid #C4CAD6', fontSize: 'clamp(15px, 2vw, 17px)', fontWeight: 500, color: '#14264F' }}>
-                Business applications
-              </div>
-              <div style={{ padding: '18px 0', borderBottom: '1px solid #C4CAD6', fontSize: 'clamp(15px, 2vw, 17px)', fontWeight: 500, color: '#14264F' }}>
-                Custom software solutions
-              </div>
-            </div>
+            <p style={{
+              fontSize: 'clamp(14px, 1.6vw, 16px)',
+              lineHeight: 1.7,
+              color: '#6B7A8E',
+              margin: '0 0 28px 0',
+              maxWidth: '360px'
+            }}>
+              Two complementary practices that help businesses build better systems and develop stronger teams.
+            </p>
 
             <a
               className="corelink"
@@ -66,75 +65,131 @@ export default function CoreExpertise() {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                minHeight: '44px',
-                marginTop: '28px',
+                gap: '8px',
                 color: '#1F7A6E',
                 fontWeight: 600,
-                fontSize: '16px',
-                textDecoration: 'underline',
-                textUnderlineOffset: '4px'
+                fontSize: '14px',
+                textDecoration: 'none',
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase'
               }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#14264F')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = '#1F7A6E')}
             >
-              View software development services
-              <span aria-hidden="true" style={{ marginLeft: '8px' }}>
-                →
-              </span>
+              View all services
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="16" height="16">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
             </a>
           </div>
 
-          {/* Pillar 2: IT Training */}
-          <div data-aos="fade-left" data-aos-delay="120" className="core core-b" style={{ padding: '0 0 0 56px', minWidth: 0, boxSizing: 'border-box' }}>
-            <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '20px' }}>
-              02 &nbsp;IT TRAINING
-            </div>
-            <h3
-              style={{
-                fontFamily: "'Fraunces', Georgia, serif",
-                fontWeight: 600,
-                fontSize: 'clamp(22px, 3vw, 28px)',
-                lineHeight: 1.25,
-                letterSpacing: '-0.01em',
-                color: '#14264F',
-                margin: '0 0 32px 0',
-                maxWidth: '460px',
-                textWrap: 'balance'
-              }}
-            >
-              Developing practical technology skills through professional courses and hands-on learning.
-            </h3>
+          {/* Two capability cards (Baseline facility-cards style) */}
+          <div data-aos="fade-left" data-aos-delay="120" className="core core-b" style={{ display: 'flex', gap: '20px', alignItems: 'flex-end', minWidth: 0 }}>
 
-            <div style={{ borderTop: '1px solid #14264F', maxWidth: '460px' }}>
-              <div style={{ padding: '18px 0', borderBottom: '1px solid #C4CAD6', fontSize: 'clamp(15px, 2vw, 17px)', fontWeight: 500, color: '#14264F' }}>
-                Professional courses
+            {/* Card 1: Software Development */}
+            <div
+              style={{
+                flex: 1,
+                position: 'relative',
+                borderRadius: '1.5rem',
+                overflow: 'hidden',
+                background: '#14264F',
+                color: '#FFFFFF',
+                padding: 'clamp(28px, 4vw, 40px) clamp(20px, 3vw, 28px)',
+                boxSizing: 'border-box',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                minHeight: 'clamp(280px, 35vw, 440px)',
+                transition: 'transform 0.4s ease'
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.02)')}
+              onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+            >
+              <div>
+                <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.2em', color: '#8FD8CB', marginBottom: '20px', textTransform: 'uppercase' }}>
+                  01 Software Development
+                </div>
+                <h3
+                  style={{
+                    fontFamily: "'Fraunces', Georgia, serif",
+                    fontWeight: 600,
+                    fontSize: 'clamp(18px, 2.5vw, 26px)',
+                    lineHeight: 1.2,
+                    letterSpacing: '-0.02em',
+                    margin: '0 0 16px 0'
+                  }}
+                >
+                  Building reliable digital products and custom software.
+                </h3>
+                <div style={{ borderTop: '1px solid #34466E' }}>
+                  {['Digital products', 'Business applications', 'Custom software'].map((item) => (
+                    <div key={item} style={{ padding: '12px 0', borderBottom: '1px solid #34466E', fontSize: '14px', fontWeight: 500, color: '#E3E9F1' }}>
+                      {item}
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div style={{ padding: '18px 0', borderBottom: '1px solid #C4CAD6', fontSize: 'clamp(15px, 2vw, 17px)', fontWeight: 500, color: '#14264F' }}>
-                Hands-on learning
-              </div>
-              <div style={{ padding: '18px 0', borderBottom: '1px solid #C4CAD6', fontSize: 'clamp(15px, 2vw, 17px)', fontWeight: 500, color: '#14264F' }}>
-                Practical technology skills
-              </div>
+              <a href="#services" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginTop: '20px', fontSize: '13px', fontWeight: 600, color: '#8FD8CB', textDecoration: 'none', textTransform: 'uppercase', letterSpacing: '0.08em' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '#8FD8CB')}
+              >
+                View services →
+              </a>
             </div>
 
-            <a
-              className="corelink"
-              href="#services"
+            {/* Card 2: IT Training — offset upward to match Baseline stagger */}
+            <div
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                minHeight: '44px',
-                marginTop: '28px',
-                color: '#1F7A6E',
-                fontWeight: 600,
-                fontSize: '16px',
-                textDecoration: 'underline',
-                textUnderlineOffset: '4px'
+                flex: 1,
+                position: 'relative',
+                borderRadius: '1.5rem',
+                overflow: 'hidden',
+                background: '#1B6F64',
+                color: '#FFFFFF',
+                padding: 'clamp(28px, 4vw, 40px) clamp(20px, 3vw, 28px)',
+                boxSizing: 'border-box',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                minHeight: 'clamp(280px, 35vw, 440px)',
+                marginBottom: 'clamp(16px, 3vw, 32px)',
+                transition: 'transform 0.4s ease'
               }}
+              onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.02)')}
+              onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
             >
-              View IT training programmes
-              <span aria-hidden="true" style={{ marginLeft: '8px' }}>
-                →
-              </span>
-            </a>
+              <div>
+                <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.7)', marginBottom: '20px', textTransform: 'uppercase' }}>
+                  02 IT Training
+                </div>
+                <h3
+                  style={{
+                    fontFamily: "'Fraunces', Georgia, serif",
+                    fontWeight: 600,
+                    fontSize: 'clamp(18px, 2.5vw, 26px)',
+                    lineHeight: 1.2,
+                    letterSpacing: '-0.02em',
+                    margin: '0 0 16px 0'
+                  }}
+                >
+                  Developing practical technology skills through professional courses.
+                </h3>
+                <div style={{ borderTop: '1px solid rgba(255,255,255,0.2)' }}>
+                  {['Professional courses', 'Hands-on learning', 'Practical skills'].map((item) => (
+                    <div key={item} style={{ padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.2)', fontSize: '14px', fontWeight: 500, color: 'rgba(255,255,255,0.9)' }}>
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <a href="#services" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginTop: '20px', fontSize: '13px', fontWeight: 600, color: 'rgba(255,255,255,0.75)', textDecoration: 'none', textTransform: 'uppercase', letterSpacing: '0.08em' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.75)')}
+              >
+                View courses →
+              </a>
+            </div>
           </div>
         </div>
       </div>

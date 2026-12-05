@@ -22,5 +22,5 @@ export const industriesData = [
   {
     title: 'Professional Services',
     description: 'Workflow, client portals and knowledge systems that remove manual work in consulting, legal and accounting firms.'
-  }
+  },
 ];

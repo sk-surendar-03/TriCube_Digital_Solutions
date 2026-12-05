@@ -5,8 +5,8 @@ export default function AboutPage() {
   const { hero, whoWeAre, whatWeDo, missionVision, approach, coreValues, whyChooseUs, cta } = aboutData;
 
   return (
-    <div style={{ width: '100%', background: '#FFFFFF' }}>
-      {/* 1. Hero Section */}
+    <main className="page-cards-main">
+      {/* 1. Hero Section — matches Homepage hero layout */}
       <section
         id="about-top"
         style={{
@@ -15,42 +15,75 @@ export default function AboutPage() {
           backgroundSize: 'cover',
           backgroundPosition: 'center center',
           color: '#FFFFFF',
-          padding: 'clamp(80px, 12vw, 120px) clamp(20px, 4vw, 40px) clamp(56px, 8vw, 96px)',
-          boxSizing: 'border-box',
-          textAlign: 'center',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          isolation: 'isolate',
+          borderRadius: '1.5rem',
+          height: 'calc(100svh - 16px)',
+          minHeight: '600px',
+          display: 'flex',
+          flexDirection: 'column',
+          boxSizing: 'border-box'
         }}
       >
-        {/* Overlay for text readability */}
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(14,28,58,0.62)', zIndex: 0 }} />
+        {/* Gradient overlay — matches Homepage hero */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to bottom, rgba(15,47,99,0.65), rgba(15,47,99,0.35), rgba(15,47,99,0.75))',
+            pointerEvents: 'none',
+            zIndex: 0
+          }}
+        />
 
-        <div data-aos="fade-up" style={{ maxWidth: '1080px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          {/* Gold Accent Bar */}
-          <div style={{ width: '48px', height: '4px', background: '#C98A1B', margin: '0 auto 28px' }} />
+        {/* Spacer for navbar height */}
+        <div style={{ height: '80px', flexShrink: 0 }} aria-hidden="true" />
 
+        {/* Content — pushed to bottom like Homepage hero */}
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'flex-end',
+            padding: 'clamp(32px, 4vw, 56px) clamp(20px, 3vw, 40px) clamp(40px, 5vw, 64px)',
+            boxSizing: 'border-box',
+            maxWidth: '1240px',
+            margin: '0 auto',
+            width: '100%',
+            position: 'relative',
+            zIndex: 1
+          }}
+        >
           {/* Badge */}
-          <div
-            style={{
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.16em',
-              color: '#8FD8CB',
-              marginBottom: '24px'
-            }}
-          >
+          <div data-aos="fade-up" style={{
+            fontSize: 'clamp(11px, 1.3vw, 13px)',
+            fontWeight: 600,
+            letterSpacing: '0.22em',
+            textTransform: 'uppercase',
+            color: 'rgba(255,255,255,0.7)',
+            marginBottom: '20px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}>
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#8FD8CB', display: 'inline-block', flexShrink: 0 }} />
             {hero.badge}
           </div>
 
           {/* Main Title */}
           <h1
+            data-aos="fade-up"
+            data-aos-delay="80"
             style={{
               fontFamily: "'Fraunces', Georgia, serif",
               fontWeight: 600,
-              fontSize: 'clamp(32px, 5vw + 1rem, 54px)',
-              lineHeight: 1.15,
-              letterSpacing: '-0.02em',
-              margin: '0 auto 28px',
-              maxWidth: '920px',
+              fontSize: 'clamp(36px, 6.5vw, 68px)',
+              lineHeight: 1.08,
+              letterSpacing: '-0.03em',
+              margin: '0 0 28px',
+              maxWidth: '860px',
               textWrap: 'balance'
             }}
           >
@@ -59,28 +92,34 @@ export default function AboutPage() {
 
           {/* Lead Text */}
           <p
+            data-aos="fade-up"
+            data-aos-delay="140"
             style={{
-              fontSize: 'clamp(17px, 2.5vw, 20px)',
+              fontSize: 'clamp(16px, 2vw, 20px)',
               lineHeight: 1.6,
-              color: '#E3E9F1',
-              maxWidth: '820px',
-              margin: '0 auto 24px'
+              color: 'rgba(255,255,255,0.75)',
+              maxWidth: '680px',
+              margin: '0 0 16px'
             }}
           >
             {hero.lead}
           </p>
 
-          <p
-            style={{
-              fontSize: 'clamp(15px, 2vw, 18px)',
-              lineHeight: 1.65,
-              color: '#C9D2DE',
-              maxWidth: '780px',
-              margin: '0 auto'
-            }}
-          >
-            {hero.sublead}
-          </p>
+          {hero.sublead && (
+            <p
+              data-aos="fade-up"
+              data-aos-delay="180"
+              style={{
+                fontSize: 'clamp(14px, 1.6vw, 17px)',
+                lineHeight: 1.65,
+                color: 'rgba(255,255,255,0.55)',
+                maxWidth: '640px',
+                margin: 0
+              }}
+            >
+              {hero.sublead}
+            </p>
+          )}
         </div>
       </section>
 
@@ -278,12 +317,18 @@ export default function AboutPage() {
             <div
               data-aos="fade-right"
               style={{
-                background: '#F3F5F9',
-                border: '1px solid #D5DBE3',
-                borderTop: '4px solid #C98A1B',
+                background: '#F4F4F4',
+                borderRadius: '1.5rem',
                 padding: 'clamp(32px, 5vw, 48px) clamp(20px, 5vw, 40px)',
-                boxSizing: 'border-box'
+                boxSizing: 'border-box',
+                transition: 'transform 0.3s ease',
+                minHeight: '18rem',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between'
               }}
+              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-8px)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
             >
               <div
                 style={{
@@ -315,12 +360,18 @@ export default function AboutPage() {
               data-aos="fade-left"
               data-aos-delay="100"
               style={{
-                background: '#F3F5F9',
-                border: '1px solid #D5DBE3',
-                borderTop: '4px solid #1B6F64',
+                background: '#F4F4F4',
+                borderRadius: '1.5rem',
                 padding: 'clamp(32px, 5vw, 48px) clamp(20px, 5vw, 40px)',
-                boxSizing: 'border-box'
+                boxSizing: 'border-box',
+                transition: 'transform 0.3s ease',
+                minHeight: '18rem',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between'
               }}
+              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-8px)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
             >
               <div
                 style={{
@@ -513,7 +564,7 @@ export default function AboutPage() {
       </section>
 
       {/* 7. Why Choose TriCube Digital Solutions? */}
-      <section style={{ background: '#14264F', color: '#FFFFFF' }}>
+      <section style={{ background: '#14264F', color: '#FFFFFF', borderRadius: '1.5rem', marginTop: '12px' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
           <div data-aos="fade-up">
             <div
@@ -580,7 +631,16 @@ export default function AboutPage() {
       </section>
 
       {/* 8. Let's Build What's Next (CTA) */}
-      <section id="contact" style={{ background: '#1B6F64', color: '#FFFFFF', overflowX: 'clip' }}>
+      <section
+        id="contact"
+        style={{
+          background: '#1B6F64',
+          color: '#FFFFFF',
+          overflowX: 'clip',
+          borderRadius: '1.5rem',
+          marginTop: '12px'
+        }}
+      >
         <div
           style={{
             maxWidth: '1240px',
@@ -625,8 +685,10 @@ export default function AboutPage() {
                 fontSize: '16px',
                 padding: '0 32px',
                 minHeight: '56px',
+                borderRadius: '100px',
                 display: 'inline-flex',
-                alignItems: 'center'
+                alignItems: 'center',
+                textDecoration: 'none'
               }}
             >
               {cta.buttonText}
@@ -634,6 +696,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

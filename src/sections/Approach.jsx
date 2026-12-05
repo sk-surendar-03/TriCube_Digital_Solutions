@@ -5,94 +5,116 @@ const stepsData = [
     num: '01',
     title: 'UNDERSTAND',
     desc: 'We understand your business goals, requirements and challenges before recommending a solution.',
-    hasLine: true
+    quote: '"The right question is more important than the right answer."'
   },
   {
     num: '02',
     title: 'PLAN',
     desc: 'We define the right strategy, technology, timeline and delivery approach.',
-    hasLine: true
+    quote: '"Clarity on paper prevents confusion in production."'
   },
   {
     num: '03',
     title: 'BUILD & DELIVER',
     desc: 'Our team develops, tests and delivers solutions with regular progress updates.',
-    hasLine: true
+    quote: '"Shipped with confidence, not just speed."'
   },
   {
     num: '04',
     title: 'SUPPORT & IMPROVE',
     desc: 'We provide ongoing support, maintenance and improvements where agreed.',
-    hasLine: false
+    quote: '"The relationship continues after delivery."'
   }
 ];
 
 export default function Approach() {
   return (
-    <section id="approach" style={{ background: '#FFFFFF' }}>
-      <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px)', boxSizing: 'border-box' }}>
-        <div data-aos="fade-up">
-          <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1B6F64', marginBottom: '20px' }}>
-            HOW WE WORK
-          </div>
+    <section
+      id="approach"
+      style={{
+        background: '#FFFFFF',
+        padding: 'clamp(56px, 7vw, 96px) clamp(20px, 3vw, 40px)',
+        boxSizing: 'border-box'
+      }}
+    >
+      <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
 
+        {/* Header */}
+        <div data-aos="fade-up">
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            fontSize: '12px',
+            fontWeight: 500,
+            letterSpacing: '0.22em',
+            textTransform: 'uppercase',
+            color: '#6B7A8E',
+            marginBottom: '16px'
+          }}>
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#1F7A6E', display: 'inline-block' }} />
+            How We Work
+          </div>
           <h2
             style={{
               fontFamily: "'Fraunces', Georgia, serif",
               fontWeight: 600,
-              fontSize: 'clamp(28px, 3.5vw + 0.5rem, 42px)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.015em',
-              margin: '0 0 clamp(36px, 5vw, 72px) 0',
-              maxWidth: '780px',
-              color: '#14264F',
-              textWrap: 'balance'
+              fontSize: 'clamp(28px, 4vw, 48px)',
+              lineHeight: 0.95,
+              letterSpacing: '-0.045em',
+              margin: '0 0 clamp(32px, 4vw, 56px) 0',
+              color: '#14264F'
             }}
           >
-            A clear process. From first conversation to successful delivery.
+            A clear process.<br />Every time.
           </h2>
         </div>
 
+        {/* 4-column testimonial-style step cards */}
         <div
           className="steps"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-            columnGap: '40px',
-            rowGap: '56px'
+            gap: '20px'
           }}
         >
           {stepsData.map((step, idx) => (
-            <div key={step.num} className="step" data-aos="fade-up" data-aos-delay={idx * 90} style={{ minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '28px' }}>
-                <span
-                  style={{
-                    fontFamily: "'Fraunces', Georgia, serif",
-                    fontWeight: 600,
-                    fontSize: 'clamp(32px, 4vw, 40px)',
-                    lineHeight: 1,
-                    letterSpacing: '-0.01em',
-                    color: '#1F7A6E'
-                  }}
-                >
-                  {step.num}
-                </span>
-                {step.hasLine && (
-                  <span
-                    aria-hidden="true"
-                    className="stepline"
-                    style={{ flex: '1 1 auto', height: '1px', background: '#C4CAD6', marginRight: '-40px' }}
-                  />
-                )}
+            <div
+              key={step.num}
+              className="appcard step"
+              data-aos="fade-up"
+              data-aos-delay={idx * 80}
+            >
+              <div>
+                {/* Quote mark */}
+                <div style={{
+                  fontFamily: "'Fraunces', Georgia, serif",
+                  fontSize: '2.5rem',
+                  color: '#1F7A6E',
+                  lineHeight: 1,
+                  marginBottom: '8px'
+                }}>
+                  "
+                </div>
+                <blockquote style={{
+                  margin: '0 0 20px 0',
+                  fontFamily: "'Fraunces', Georgia, serif",
+                  fontSize: 'clamp(15px, 1.8vw, 18px)',
+                  lineHeight: 1.5,
+                  letterSpacing: '-0.02em',
+                  color: '#14264F',
+                  fontStyle: 'normal'
+                }}>
+                  {step.desc}
+                </blockquote>
               </div>
-
-              <div style={{ fontSize: '15px', fontWeight: 600, letterSpacing: '0.12em', color: '#14264F', marginBottom: '14px' }}>
-                {step.title}
+              <div style={{ borderTop: '1px solid #D5DBE3', paddingTop: '16px', marginTop: 'auto' }}>
+                <div style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#14264F' }}>
+                  Step {step.num}
+                </div>
+                <div style={{ fontSize: '12px', color: '#6B7A8E', marginTop: '2px' }}>{step.title}</div>
               </div>
-
-              <p style={{ margin: 0, fontSize: 'clamp(14.5px, 2vw, 16px)', lineHeight: 1.65, color: '#33435A', maxWidth: '280px' }}>
-                {step.desc}
-              </p>
             </div>
           ))}
         </div>
