@@ -7,6 +7,7 @@ import ImpactStats from '../sections/ImpactStats';
 import Approach from '../sections/Approach';
 import Industries from '../sections/Industries';
 import ClientsMarquee from '../sections/ClientsMarquee';
+import SkillUpPromotion from '../components/ui/SkillUpPromotion';
 
 export default function HomePage() {
   const [selectedPracticeIndex, setSelectedPracticeIndex] = useState(0);
@@ -35,6 +36,7 @@ export default function HomePage() {
       <Approach />
       <Industries />
       <ClientsMarquee />
+      <SkillUpPromotion />
     </main>
   );
 }

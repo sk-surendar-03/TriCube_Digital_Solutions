@@ -214,7 +214,8 @@ a:hover {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    /* -25% = exactly 1 group width out of 4 groups total (seamless reset) */
+    transform: translateX(-25%);
   }
 }
 
@@ -671,8 +672,46 @@ html:not(.aos-ready) [data-aos] {
   }
 }
 
+/* ==========================================================================
+   Hero section two-column grid layout
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: end;
+}
+
+.hero-left {
+  min-width: 0;
+}
+
+.hero-right {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr minmax(380px, 480px);
+    gap: clamp(32px, 4vw, 56px);
+  }
+}
+
+/* Footer social icon keyboard focus */
+.footer-social-icon:focus-visible {
+  outline: 2px solid #8FD8CB;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1200px) {
+  .hero-grid {
+    grid-template-columns: 1fr 480px;
+  }
+}
+
+/* Scroll indicator: hidden on mobile to prevent overlap with stacked content */
 @media (max-width: 639px) {
   .scroll-indicator {
-    display: none;
+    display: none !important;
   }
 }

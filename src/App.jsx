@@ -11,8 +11,10 @@ import ContactPage from './pages/ContactPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { CookieConsentProvider } from './context/CookieConsentContext';
+import { SocialLinksProvider } from './context/SocialLinksContext';
 import CookieConsentBanner from './components/ui/CookieConsentBanner';
 import CookieSettingsModal from './components/ui/CookieSettingsModal';
+import AdminApp from './admin/AdminApp';
 
 const ROUTE_TITLES = {
   '/': 'TriCube Digital Solutions | Software Development & IT Training',
@@ -79,22 +81,29 @@ export default function App() {
     return () => cancelAnimationFrame(raf);
   }, [location.pathname]);
 
+  // Admin routes bypass public site layout entirely
+  if (location.pathname.startsWith('/admin')) {
+    return <AdminApp />;
+  }
+
   return (
     <CookieConsentProvider>
-      <div style={{ width: '100%', background: '#FFFFFF' }}>
-        <ScrollToTop />
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-        <Footer />
-        <CookieConsentBanner />
-        <CookieSettingsModal />
-      </div>
+      <SocialLinksProvider>
+        <div style={{ width: '100%', background: '#FFFFFF' }}>
+          <ScrollToTop />
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+          <Footer />
+          <CookieConsentBanner />
+          <CookieSettingsModal />
+        </div>
+      </SocialLinksProvider>
     </CookieConsentProvider>
   );
 }

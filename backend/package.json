@@ -1,0 +1,40 @@
+{
+  "name": "tricube-admin-backend",
+  "version": "1.0.0",
+  "description": "TriCube Digital Solutions — Admin Backend API",
+  "type": "commonjs",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "seed:admin": "node scripts/createSuperAdmin.js",
+    "seed:phase2": "node src/seeds/phase2.js",
+    "seed:phase3": "node src/seeds/phase3-clients.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "argon2": "^0.31.2",
+    "compression": "^1.7.4",
+    "connect-session-sequelize": "^7.1.7",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "express-session": "^1.18.1",
+    "express-validator": "^7.2.0",
+    "helmet": "^8.0.0",
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.2",
+    "multer": "^2.5.0",
+    "nodemailer": "^6.9.16",
+    "prisma": "^5.22.0",
+    "uuid": "^11.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

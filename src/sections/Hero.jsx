@@ -151,7 +151,7 @@ export default function Hero({ onSelectPractice }) {
       {/* Spacer for the absolute navbar height */}
       <div style={{ height: '80px', flexShrink: 0 }} aria-hidden="true" />
 
-      {/* Hero Content — Baseline layout: all content at bottom of full-screen hero */}
+      {/* Hero Content — two-column grid: left = badge+h1+tagline, right = search card */}
       <div
         style={{
           flex: 1,
@@ -164,98 +164,84 @@ export default function Hero({ onSelectPractice }) {
           margin: '0 auto',
           width: '100%',
           position: 'relative',
-          zIndex: 1,
-          gap: 'clamp(28px, 4vw, 48px)'
+          zIndex: 1
         }}
       >
-        {/* Badge + headline — pushed to bottom by justifyContent: flex-end */}
-        <div>
-          <div data-aos="fade-up" style={{
-            fontSize: 'clamp(11px, 1.3vw, 13px)',
-            fontWeight: 600,
-            letterSpacing: '0.22em',
-            textTransform: 'uppercase',
-            color: 'rgba(255,255,255,0.7)',
-            marginBottom: '20px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#8FD8CB', display: 'inline-block', flexShrink: 0 }} />
-            Technology Consulting and Engineering
-          </div>
-
-          <h1
-            data-aos="fade-up"
-            data-aos-delay="80"
-            style={{
-              fontFamily: "'Fraunces', Georgia, serif",
+        {/* Grid layout: single column on mobile, two columns on tablet+ */}
+        <div className="hero-grid">
+          {/* LEFT column: badge + h1 + tagline */}
+          <div className="hero-left" data-aos="fade-up">
+            {/* Badge */}
+            <div style={{
+              fontSize: 'clamp(11px, 1.3vw, 13px)',
               fontWeight: 600,
-              fontSize: 'clamp(36px, 6.5vw, 80px)',
-              lineHeight: 0.9,
-              letterSpacing: '-0.03em',
-              margin: 0,
-              maxWidth: '900px',
-              textTransform: 'uppercase'
-            }}
-          >
-            <TextType
-              as="span"
-              text={["Technology that keeps organisations running, and moving forward."]}
-              typingSpeed={75}
-              pauseDuration={1500}
-              deletingSpeed={50}
-              deleteMode="backspace"
-              typeEffect="fade"
-              mistakes={0.2}
-              cursorStyle="bar"
-              cursorGlide
-              showCursor
-              style={{ display: 'inline' }}
-            />
-          </h1>
-        </div>
+              letterSpacing: '0.22em',
+              textTransform: 'uppercase',
+              color: 'rgba(255,255,255,0.7)',
+              marginBottom: '20px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#8FD8CB', display: 'inline-block', flexShrink: 0 }} />
+              Technology Consulting and Engineering
+            </div>
 
-        {/* Bottom row — tagline + search card (matching Baseline hero-bottom) */}
-        <div
-          data-aos="fade-up"
-          data-aos-delay="160"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '24px',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between'
-          }}
-        >
-          {/* Tagline */}
-          <div style={{
-            fontSize: 'clamp(18px, 2.8vw, 32px)',
-            lineHeight: 1.0,
-            letterSpacing: '-0.04em',
-            textTransform: 'uppercase',
-            color: 'rgba(255,255,255,0.85)',
-            fontWeight: 500,
-            flex: '1 1 240px',
-            minWidth: 0
-          }}>
-            <div>Build it right.</div>
-            <div>Deliver on time.</div>
+            {/* Heading */}
+            <h1
+              style={{
+                fontFamily: "'Fraunces', Georgia, serif",
+                fontWeight: 600,
+                fontSize: 'clamp(36px, 5.5vw, 72px)',
+                lineHeight: 0.92,
+                letterSpacing: '-0.03em',
+                margin: '0 0 clamp(20px, 3vw, 36px)',
+                textTransform: 'uppercase'
+              }}
+            >
+              <TextType
+                as="span"
+                text={["Technology that keeps organisations running, and moving forward."]}
+                typingSpeed={75}
+                pauseDuration={1500}
+                deletingSpeed={50}
+                deleteMode="backspace"
+                typeEffect="fade"
+                mistakes={0.2}
+                cursorStyle="bar"
+                cursorGlide
+                showCursor
+                style={{ display: 'inline' }}
+              />
+            </h1>
+
+            {/* Tagline */}
+            <div style={{
+              fontSize: 'clamp(16px, 2.2vw, 28px)',
+              lineHeight: 1.05,
+              letterSpacing: '-0.03em',
+              textTransform: 'uppercase',
+              color: 'rgba(255,255,255,0.8)',
+              fontWeight: 500
+            }}>
+              <div>Build it right.</div>
+              <div>Deliver on time.</div>
+            </div>
           </div>
 
-          {/* Search / CTA card */}
-          <div
-            style={{
-              flex: '2 1 420px',
-              maxWidth: '560px',
-              background: 'rgba(255,255,255,0.1)',
-              border: '1px solid rgba(255,255,255,0.15)',
-              borderRadius: '1.5rem',
-              padding: 'clamp(16px, 3vw, 24px)',
-              backdropFilter: 'blur(14px)',
-              boxSizing: 'border-box'
-            }}
-          >
+          {/* RIGHT column: search card — bottom-aligned with the left column */}
+          <div className="hero-right" data-aos="fade-up" data-aos-delay="120">
+            {/* Search / CTA card */}
+            <div
+              style={{
+                background: 'rgba(255,255,255,0.1)',
+                border: '1px solid rgba(255,255,255,0.15)',
+                borderRadius: '1.5rem',
+                padding: 'clamp(16px, 3vw, 24px)',
+                backdropFilter: 'blur(14px)',
+                boxSizing: 'border-box'
+              }}
+            >
             <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', color: 'rgba(255,255,255,0.65)', marginBottom: '12px', textTransform: 'uppercase' }}>
               Find what you need
             </div>
@@ -333,6 +319,7 @@ export default function Hero({ onSelectPractice }) {
                   {tag.label}
                 </a>
               ))}
+            </div>
             </div>
           </div>
         </div>

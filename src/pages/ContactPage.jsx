@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useSocialLinks, SocialPlatformIcon } from '../context/SocialLinksContext';
+
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const ENQUIRY_CATEGORIES = [
   'Software Development',
@@ -11,11 +14,9 @@ const ENQUIRY_CATEGORIES = [
   'General Enquiry'
 ];
 
-// Configurable official WhatsApp business number (e.g. '919876543210')
-// Per requirements: Provide separate WhatsApp enquiry option ONLY when configured.
-const OFFICIAL_WHATSAPP_NUMBER = '';
-
 export default function ContactPage() {
+  const { social, socialItems } = useSocialLinks();
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -31,6 +32,8 @@ export default function ContactPage() {
   const [touched, setTouched] = useState({});
   const [submittedState, setSubmittedState] = useState(null);
   const [copySuccess, setCopySuccess] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [apiSuccess, setApiSuccess] = useState(false);
 
   // Validation function
   const validateField = (name, value) => {
@@ -119,7 +122,7 @@ export default function ContactPage() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Mark all as touched
@@ -143,7 +146,7 @@ export default function ContactPage() {
       return;
     }
 
-    // Format email content
+    // Format email content (kept as fallback)
     const emailSubject = `[${formData.enquiryType}] ${formData.subject.trim()}`;
     const emailBody = [
       'TRICUBE DIGITAL SOLUTIONS - ENQUIRY DETAILS',
@@ -169,7 +172,38 @@ export default function ContactPage() {
       emailSubject
     )}&body=${encodeURIComponent(emailBody)}`;
 
-    // Open default email client
+    // Try API submission first, fall back to mailto
+    setSubmitting(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: formData.fullName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          organization: formData.organization.trim() || null,
+          enquiryType: formData.enquiryType,
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+          consent: formData.consent,
+        }),
+      });
+      if (res.ok) {
+        setApiSuccess(true);
+        setSubmitting(false);
+        setTimeout(() => {
+          const banner = document.getElementById('submission-status-banner');
+          if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+        return;
+      }
+    } catch {
+      // API unavailable — fall through to mailto
+    }
+    setSubmitting(false);
+
+    // Mailto fallback
     try {
       window.location.href = mailtoUrl;
     } catch (err) {
@@ -428,44 +462,146 @@ export default function ContactPage() {
                 </a>
               </div>
 
-              {/* Optional WhatsApp option (only when configured) */}
-              {OFFICIAL_WHATSAPP_NUMBER && (
-                <div
+              {/* WhatsApp enquiry */}
+              {social.whatsapp && (
+              <div
+                style={{
+                  borderTop: '1px solid #E2E8F0',
+                  marginTop: '24px',
+                  paddingTop: '24px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px'
+                }}
+              >
+                <span
                   style={{
-                    borderTop: '1px solid #E2E8F0',
-                    marginTop: '24px',
-                    paddingTop: '24px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '8px'
-                  }}
-                >
-                  <span
-                    style={{
                     fontSize: '12px',
                     fontWeight: 600,
                     letterSpacing: '0.12em',
                     color: '#64748B'
                   }}
                 >
-                    WHATSAPP ENQUIRY
-                  </span>
-                  <a
-                    href={`https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 600,
-                      color: '#1B6F64',
-                      textDecoration: 'none'
-                    }}
-                  >
-                    Chat on WhatsApp &rarr;
-                  </a>
-                </div>
+                  WHATSAPP ENQUIRY
+                </span>
+                <a
+                  href={social.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with TriCube Digital Solutions on WhatsApp"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    padding: '11px 18px',
+                    background: '#25D366',
+                    color: '#FFFFFF',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    letterSpacing: '0.01em',
+                    transition: 'background 0.2s ease',
+                    alignSelf: 'flex-start'
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = '#1EBE5B')}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = '#25D366')}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.533 5.854L.054 23.5a.5.5 0 0 0 .613.613l5.647-1.479A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.348l-.372-.214-3.853 1.009 1.011-3.763-.234-.388A9.955 9.955 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+                  </svg>
+                  Chat with TriCube
+                </a>
+                <p style={{ margin: 0, fontSize: '12px', color: '#94A3B8', lineHeight: 1.4 }}>
+                  Opens WhatsApp with a prefilled message.
+                </p>
+              </div>
               )}
             </div>
+
+            {/* Social Media Card */}
+            {socialItems.length > 0 && (
+            <div
+              style={{
+                background: '#F4F4F4',
+                borderRadius: '1.5rem',
+                padding: 'clamp(24px, 5vw, 36px) clamp(20px, 5vw, 36px)',
+                boxSizing: 'border-box'
+              }}
+            >
+              <div style={{ width: '36px', height: '3px', background: '#1F7A6E', marginBottom: '20px' }} />
+              <div
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  letterSpacing: '0.14em',
+                  color: '#1F7A6E',
+                  marginBottom: '12px'
+                }}
+              >
+                CONNECT ON SOCIAL
+              </div>
+              <h3
+                style={{
+                  fontFamily: "'Fraunces', Georgia, serif",
+                  fontWeight: 600,
+                  fontSize: '20px',
+                  lineHeight: 1.3,
+                  color: '#14264F',
+                  margin: '0 0 20px'
+                }}
+              >
+                Follow &amp; Connect
+              </h3>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {socialItems.map((item) => (
+                  <a
+                    key={item.platform}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${item.ariaLabel} — opens in new tab`}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '14px',
+                      padding: '14px 18px',
+                      background: '#FFFFFF',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '12px',
+                      textDecoration: 'none',
+                      transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = item.hoverColor;
+                      e.currentTarget.style.boxShadow = `0 2px 12px ${item.hoverColor}26`;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = '#E2E8F0';
+                      e.currentTarget.style.boxShadow = 'none';
+                    }}
+                  >
+                    <span style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      width: '40px', height: '40px', borderRadius: '50%',
+                      background: item.badgeBg, color: '#FFFFFF', flexShrink: 0
+                    }}>
+                      <SocialPlatformIcon platform={item.platform} size={20} />
+                    </span>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#14264F', lineHeight: 1.3 }}>{item.label}</div>
+                      <div style={{ fontSize: '12px', color: '#64748B', marginTop: '2px' }}>{item.actionText}</div>
+                    </div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 'auto', flexShrink: 0 }} aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+            )}
 
             {/* What to Expect Card */}
             <div
@@ -565,6 +701,30 @@ export default function ContactPage() {
                 <strong>contact@tricubedigitalsolutions.com</strong> with all your information prefilled.
               </p>
             </div>
+
+            {/* API Success Banner */}
+            {apiSuccess && (
+              <div
+                id="submission-status-banner"
+                role="status"
+                style={{
+                  background: '#F0FDF4',
+                  border: '1px solid #86EFAC',
+                  borderLeft: '4px solid #16A34A',
+                  padding: '20px 24px',
+                  marginBottom: '32px',
+                  boxSizing: 'border-box'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                  <span style={{ color: '#16A34A', fontSize: '20px', lineHeight: 1 }}>✔</span>
+                  <strong style={{ fontSize: '16px', color: '#14532D' }}>Enquiry Submitted Successfully</strong>
+                </div>
+                <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.6, color: '#166534' }}>
+                  Thank you! Your enquiry has been received and saved. Our team will review it and respond within 24–48 business hours.
+                </p>
+              </div>
+            )}
 
             {/* Submission Status Banner */}
             {submittedState && (
@@ -1008,6 +1168,7 @@ export default function ContactPage() {
                 <div style={{ marginTop: '8px' }}>
                   <button
                     type="submit"
+                    disabled={submitting}
                     style={{
                       width: '100%',
                       minHeight: '54px',
@@ -1033,8 +1194,8 @@ export default function ContactPage() {
                       e.currentTarget.style.backgroundColor = '#1F7A6E';
                     }}
                   >
-                    <span>Prepare Enquiry Email</span>
-                    <span style={{ fontSize: '18px' }}>&rarr;</span>
+                    <span>{submitting ? 'Submitting…' : 'Submit Enquiry'}</span>
+                    {!submitting && <span style={{ fontSize: '18px' }}>&rarr;</span>}
                   </button>
 
                   <p
@@ -1046,8 +1207,7 @@ export default function ContactPage() {
                       textAlign: 'center'
                     }}
                   >
-                    Submitting prepares your message in your default email application. You will need to click{' '}
-                    <strong>Send</strong> in your email client to complete the enquiry.
+                    Your enquiry will be saved directly. If that fails, your default email client will open as a backup.
                   </p>
                 </div>
               </div>

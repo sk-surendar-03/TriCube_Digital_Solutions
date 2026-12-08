@@ -1,37 +1,38 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
-const clientLogos = [
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
+const FALLBACK_LOGOS = [
   {
     id: 'hawklyn-tech',
     name: 'Hawklyn Tech',
-    website: 'https://www.hawklyntech.in/',
-    ariaLabel: 'Visit Hawklyn Tech official website',
-    logo: '/assets/clients/hawklyn-tech-transparent.png',
-    alt: 'Hawklyn Tech',
-    maxHeight: '56px',
-    maxWidth: '150px'
+    logoUrl: '/assets/clients/hawklyn-tech-transparent.png',
+    websiteUrl: 'https://www.hawklyntech.in/',
+    altText: 'Hawklyn Tech',
   },
   {
     id: 'skillup',
     name: 'SkillUp',
-    website: 'https://www.skillups.co.in/',
-    logo: '/assets/clients/skillup.png',
-    alt: 'SkillUp',
-    maxHeight: '46px',
-    maxWidth: '180px'
+    logoUrl: '/assets/clients/skillup.png',
+    websiteUrl: 'https://www.skillups.co.in/',
+    altText: 'SkillUp',
   },
   {
     id: 'jas-3d-printing',
-    name: 'JAS 3D PRINTING',
-    website: 'https://jasvel3dmakers.co.in/',
-    logo: '/assets/clients/jas-3d-printing.png',
-    alt: 'JAS 3D PRINTING',
-    maxHeight: '62px',
-    maxWidth: '150px'
-  }
+    name: 'JAS 3D Printing',
+    logoUrl: '/assets/clients/jas-3d-printing.png',
+    websiteUrl: 'https://jasvel3dmakers.co.in/',
+    altText: 'JAS 3D Printing',
+  },
 ];
 
-const LogoItem = ({ client, extraStyle }) => (
+function resolveLogoUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('/uploads/')) return `${API_BASE}${url}`;
+  return url;
+}
+
+const LogoItem = ({ client }) => (
   <div
     style={{
       flex: '0 0 auto',
@@ -40,14 +41,13 @@ const LogoItem = ({ client, extraStyle }) => (
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      ...extraStyle
     }}
   >
     <a
-      href={client.website}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${client.ariaLabel || client.name} (opens in new tab)`}
+      href={client.websiteUrl || undefined}
+      target={client.websiteUrl ? '_blank' : undefined}
+      rel={client.websiteUrl ? 'noopener noreferrer' : undefined}
+      aria-label={`${client.altText || client.name}${client.websiteUrl ? ' (opens in new tab)' : ''}`}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -59,10 +59,11 @@ const LogoItem = ({ client, extraStyle }) => (
         border: '1px solid #D5DBE3',
         boxSizing: 'border-box',
         textDecoration: 'none',
-        cursor: 'pointer',
-        transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
+        cursor: client.websiteUrl ? 'pointer' : 'default',
+        transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
       }}
       onMouseEnter={(e) => {
+        if (!client.websiteUrl) return;
         e.currentTarget.style.borderColor = '#1B6F64';
         e.currentTarget.style.boxShadow = '0 4px 14px rgba(27,111,100,0.12)';
       }}
@@ -72,15 +73,15 @@ const LogoItem = ({ client, extraStyle }) => (
       }}
     >
       <img
-        src={client.logo}
-        alt={client.alt}
+        src={resolveLogoUrl(client.logoUrl)}
+        alt={client.altText || client.name}
         style={{
-          maxHeight: client.maxHeight,
-          maxWidth: client.maxWidth,
+          maxHeight: '56px',
+          maxWidth: '160px',
           width: 'auto',
           height: 'auto',
           objectFit: 'contain',
-          display: 'block'
+          display: 'block',
         }}
       />
     </a>
@@ -88,6 +89,19 @@ const LogoItem = ({ client, extraStyle }) => (
 );
 
 export default function ClientsMarquee() {
+  const [logos, setLogos] = useState(FALLBACK_LOGOS);
+
+  useEffect(() => {
+    fetch(`${API_BASE}/api/clients/public`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+          setLogos(json.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <section id="clients" style={{ background: '#FFFFFF' }}>
       <div
@@ -98,7 +112,7 @@ export default function ClientsMarquee() {
           margin: '0 auto',
           padding: 'clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px) 0',
           boxSizing: 'border-box',
-          textAlign: 'left'
+          textAlign: 'left',
         }}
       >
         <div style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', color: '#1F7A6E', marginBottom: '20px' }}>
@@ -114,7 +128,7 @@ export default function ClientsMarquee() {
             margin: '0 0 20px 0',
             color: '#14264F',
             maxWidth: '780px',
-            textWrap: 'balance'
+            textWrap: 'balance',
           }}
         >
           Trusted by businesses. Driven by results.
@@ -125,7 +139,7 @@ export default function ClientsMarquee() {
             fontSize: 'clamp(16px, 2.5vw, 19px)',
             lineHeight: 1.6,
             color: '#33435A',
-            maxWidth: '620px'
+            maxWidth: '620px',
           }}
         >
           We value the businesses that trust TriCube Digital Solutions.
@@ -141,19 +155,21 @@ export default function ClientsMarquee() {
           borderBottom: '1px solid #D5DBE3',
           padding: '44px 0',
           marginBottom: 'clamp(64px, 8vw, 112px)',
-          background: '#FFFFFF'
+          background: '#FFFFFF',
         }}
       >
         <div className="mtrack">
           <div style={{ display: 'flex', flex: '0 0 auto' }}>
-            {clientLogos.map((client) => (
-              <LogoItem key={client.id} client={client} />
-            ))}
+            {logos.map((c) => <LogoItem key={c.id || c.name} client={c} />)}
           </div>
           <div aria-hidden="true" style={{ display: 'flex', flex: '0 0 auto' }}>
-            {clientLogos.map((client) => (
-              <LogoItem key={`dup-${client.id}`} client={client} />
-            ))}
+            {logos.map((c) => <LogoItem key={`dup2-${c.id || c.name}`} client={c} />)}
+          </div>
+          <div aria-hidden="true" style={{ display: 'flex', flex: '0 0 auto' }}>
+            {logos.map((c) => <LogoItem key={`dup3-${c.id || c.name}`} client={c} />)}
+          </div>
+          <div aria-hidden="true" style={{ display: 'flex', flex: '0 0 auto' }}>
+            {logos.map((c) => <LogoItem key={`dup4-${c.id || c.name}`} client={c} />)}
           </div>
         </div>
       </div>

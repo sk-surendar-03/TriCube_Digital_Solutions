@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useCookieConsent } from '../../context/CookieConsentContext';
+import { useSocialLinks, SocialPlatformIcon } from '../../context/SocialLinksContext';
 
 export default function Footer() {
   const location = useLocation();
@@ -8,6 +9,7 @@ export default function Footer() {
   const getNavHref = (hash) => (isHome ? hash : `/${hash}`);
   const currentYear = new Date().getFullYear();
   const { reopenSettings } = useCookieConsent();
+  const { socialItems } = useSocialLinks();
 
   return (
     <footer
@@ -129,7 +131,7 @@ export default function Footer() {
             <p style={{ margin: '0 0 6px', fontSize: '14px', lineHeight: 1.65, maxWidth: '300px', color: 'rgba(255,255,255,0.65)' }}>
               Salem, Tamil Nadu, India
             </p>
-            <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.65 }}>
+            <p style={{ margin: '0 0 20px', fontSize: '14px', lineHeight: 1.65 }}>
               <a
                 href="mailto:contact@tricubedigitalsolutions.com"
                 style={{ color: '#8FD8CB', textDecoration: 'none', wordBreak: 'break-word' }}
@@ -139,6 +141,44 @@ export default function Footer() {
                 contact@tricubedigitalsolutions.com
               </a>
             </p>
+
+            {/* Social media icons */}
+            {socialItems.length > 0 && (
+              <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+                {socialItems.map((item) => (
+                  <a
+                    key={item.platform}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.ariaLabel}
+                    className="footer-social-icon"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '50%',
+                      background: 'rgba(255,255,255,0.1)',
+                      color: 'rgba(255,255,255,0.75)',
+                      transition: 'background 0.2s ease, color 0.2s ease',
+                      flexShrink: 0,
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = item.hoverColor;
+                      e.currentTarget.style.color = '#FFFFFF';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = 'rgba(255,255,255,0.1)';
+                      e.currentTarget.style.color = 'rgba(255,255,255,0.75)';
+                    }}
+                  >
+                    <SocialPlatformIcon platform={item.platform} size={18} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Services column */}
