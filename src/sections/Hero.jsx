@@ -97,6 +97,7 @@ export default function Hero({ onSelectPractice }) {
         <img
           alt=""
           aria-hidden="true"
+          fetchPriority="high"
           src="/assets/hero-poster.jpg"
           style={{
             position: 'absolute',
