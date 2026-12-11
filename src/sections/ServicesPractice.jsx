@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { servicesData } from '../data/services';
 
 export default function ServicesPractice({ selectedIndex, setSelectedIndex }) {
@@ -188,8 +189,8 @@ export default function ServicesPractice({ selectedIndex, setSelectedIndex }) {
               ))}
             </div>
 
-            <a
-              href="#contact"
+            <Link
+              to="/contact"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -209,7 +210,7 @@ export default function ServicesPractice({ selectedIndex, setSelectedIndex }) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="16" height="16">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
               </svg>
-            </a>
+            </Link>
           </div>
         </div>
       </div>
