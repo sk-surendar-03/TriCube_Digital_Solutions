@@ -95,7 +95,17 @@ export default function EnquiriesPage() {
 
   return (
     <div>
-      <style>{`@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}`}</style>
+      <style>{`
+        @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+        .enq-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .enq-filter-sel { height: 40px; min-width: 140px; max-width: 100%; }
+        @media(max-width:640px) {
+          .enq-filters > * { width: 100%; min-width: 0; flex: none; }
+          .enq-filter-sel { width: 100%; }
+        }
+        .enq-pagination { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-top:1px solid #F1F5F9; flex-wrap:wrap; gap:8px; }
+        .enq-page-btns { display:flex; gap:5px; flex-wrap:wrap; }
+      `}</style>
 
       {/* Page header */}
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 28, flexWrap: 'wrap' }}>
@@ -120,7 +130,7 @@ export default function EnquiriesPage() {
       </div>
 
       {/* Filters */}
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 20 }}>
+      <div className="enq-filters">
         <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth={2} strokeLinecap="round" width={16} height={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
             <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -134,10 +144,10 @@ export default function EnquiriesPage() {
             onBlur={(e) => { e.target.style.borderColor = '#E2E8F0'; }}
           />
         </div>
-        <select value={filters.status} onChange={(e) => handleFilterChange('status', e.target.value)} style={selStyle}>
+        <select value={filters.status} onChange={(e) => handleFilterChange('status', e.target.value)} className="enq-filter-sel" style={selStyle}>
           {STATUSES.map((s) => <option key={s} value={s}>{s || 'All Statuses'}</option>)}
         </select>
-        <select value={filters.enquiryType} onChange={(e) => handleFilterChange('enquiryType', e.target.value)} style={selStyle}>
+        <select value={filters.enquiryType} onChange={(e) => handleFilterChange('enquiryType', e.target.value)} className="enq-filter-sel" style={selStyle}>
           {TYPES.map((t) => <option key={t} value={t}>{t || 'All Types'}</option>)}
         </select>
       </div>
@@ -212,9 +222,9 @@ export default function EnquiriesPage() {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 20px', borderTop: '1px solid #F1F5F9', flexWrap: 'wrap', gap: 10 }}>
-            <span style={{ fontSize: 12.5, color: '#94A3B8' }}>Showing {start}–{end} of {pagination.total} enquiries</span>
-            <div style={{ display: 'flex', gap: 6 }}>
+          <div className="enq-pagination">
+            <span style={{ fontSize: 12.5, color: '#94A3B8' }}>Showing {start}–{end} of {pagination.total}</span>
+            <div className="enq-page-btns">
               {pageBtn('← Prev', () => setPage((p) => p - 1), page <= 1)}
               {[...Array(Math.min(totalPages, 5))].map((_, i) => {
                 const p = i + 1;

@@ -173,10 +173,12 @@ export default function AdminLayout({ children }) {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
 
           {/* Brand */}
-          <div style={{ padding: '20px 20px 16px', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
-            <div style={{ width: 36, height: 36, background: 'linear-gradient(135deg,#1F7A6E,#2da99a)', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <TriCubeLogo />
-            </div>
+          <div style={{ padding: collapsed && !mobile ? '14px 0' : '16px 20px 14px', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0, justifyContent: collapsed && !mobile ? 'center' : 'flex-start' }}>
+            <img
+              src="/assets/tricube-emblem.png"
+              alt="TriCube"
+              style={{ width: collapsed && !mobile ? 36 : 36, height: collapsed && !mobile ? 36 : 36, objectFit: 'contain', flexShrink: 0 }}
+            />
             {(!collapsed || mobile) && (
               <div style={{ overflow: 'hidden' }}>
                 <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>TriCube Admin</div>
@@ -271,7 +273,7 @@ export default function AdminLayout({ children }) {
       {/* MAIN */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, overflow: 'hidden' }}>
         {/* Header */}
-        <header style={{ height: HEADER_H, background: '#fff', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', padding: '0 24px', gap: 16, flexShrink: 0, boxShadow: '0 1px 3px rgba(20,38,79,0.06)' }}>
+        <header style={{ height: HEADER_H, background: '#fff', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', padding: mobile ? '0 14px' : '0 24px', gap: 12, flexShrink: 0, boxShadow: '0 1px 3px rgba(20,38,79,0.06)' }}>
           <button
             type="button"
             onClick={toggleSidebar}

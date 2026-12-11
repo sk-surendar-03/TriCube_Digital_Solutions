@@ -13,7 +13,7 @@ export default function LoginPage() {
 
   const validate = () => {
     const errs = {};
-    if (!form.username.trim()) errs.username = 'Username or email is required.';
+    if (!form.username.trim()) errs.username = 'Username is required.';
     if (!form.password) errs.password = 'Password is required.';
     return errs;
   };
@@ -64,35 +64,36 @@ export default function LoginPage() {
       justifyContent: 'center',
       background: 'linear-gradient(135deg, #0d1b35 0%, #14264F 40%, #1F7A6E 100%)',
       fontFamily: "'Plus Jakarta Sans', system-ui, Arial, sans-serif",
-      padding: 20,
+      padding: 16,
       position: 'relative',
       overflow: 'hidden',
     }}>
+      <style>{`
+        .login-card { padding: 48px 44px; }
+        @media (max-width: 480px) { .login-card { padding: 32px 22px; } }
+      `}</style>
       {/* Subtle pattern overlay */}
       <div style={{ position: 'absolute', inset: 0, opacity: 0.03, backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '28px 28px', pointerEvents: 'none' }} />
 
-      <div style={{
+      <div className="login-card" style={{
         background: 'rgba(255,255,255,0.97)',
         backdropFilter: 'blur(20px)',
         borderRadius: 20,
-        padding: '48px 44px',
         width: '100%',
         maxWidth: 420,
         boxShadow: '0 8px 48px rgba(0,0,0,0.28)',
         position: 'relative',
         zIndex: 1,
       }}>
-        {/* Logo + Brand */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
-          <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg,#14264F,#1F7A6E)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" width={22} height={22}>
-              <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
-            </svg>
-          </div>
-          <div>
-            <div style={{ fontSize: 20, fontWeight: 800, color: '#14264F', letterSpacing: '-0.02em' }}>TriCube Admin</div>
-            <div style={{ fontSize: 12, color: '#94A3B8', fontWeight: 500, marginTop: 1 }}>Digital Solutions</div>
-          </div>
+        {/* Logo */}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 28 }}>
+          <img
+            src="/assets/logo.png"
+            alt="TriCube Digital Solutions"
+            style={{ width: 72, height: 72, objectFit: 'contain', marginBottom: 12 }}
+          />
+          <div style={{ fontSize: 20, fontWeight: 800, color: '#14264F', letterSpacing: '-0.02em' }}>TriCube Admin</div>
+          <div style={{ fontSize: 12, color: '#94A3B8', fontWeight: 500, marginTop: 2 }}>Digital Solutions</div>
         </div>
 
         <div style={{ fontSize: 24, fontWeight: 800, color: '#14264F', letterSpacing: '-0.02em', marginBottom: 6 }}>Welcome back</div>
@@ -112,7 +113,7 @@ export default function LoginPage() {
           {/* Username */}
           <div style={{ marginBottom: 20 }}>
             <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#14264F', marginBottom: 7 }}>
-              Username or Email
+              Username
             </label>
             <input
               type="text"
@@ -124,7 +125,7 @@ export default function LoginPage() {
               style={inputStyle('username')}
               onFocus={(e) => { e.target.style.borderColor = '#1F7A6E'; e.target.style.boxShadow = '0 0 0 3px rgba(31,122,110,0.12)'; }}
               onBlur={(e) => { e.target.style.borderColor = fieldErrors.username ? '#FCA5A5' : '#E2E8F0'; e.target.style.boxShadow = 'none'; }}
-              placeholder="superadmin"
+              placeholder="Enter your username"
             />
             {fieldErrors.username && (
               <p role="alert" style={{ margin: '5px 0 0', fontSize: 12, color: '#DC2626' }}>{fieldErrors.username}</p>
@@ -147,7 +148,7 @@ export default function LoginPage() {
                 style={{ ...inputStyle('password'), paddingRight: 44 }}
                 onFocus={(e) => { e.target.style.borderColor = '#1F7A6E'; e.target.style.boxShadow = '0 0 0 3px rgba(31,122,110,0.12)'; }}
                 onBlur={(e) => { e.target.style.borderColor = fieldErrors.password ? '#FCA5A5' : '#E2E8F0'; e.target.style.boxShadow = 'none'; }}
-                placeholder="••••••••"
+                placeholder="Enter your password"
               />
               <button
                 type="button"

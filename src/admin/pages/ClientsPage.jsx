@@ -184,6 +184,52 @@ export default function ClientsPage() {
 
   return (
     <div>
+      <style>{`
+        .client-row {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 14px 20px;
+          transition: opacity 0.15s;
+        }
+        .client-row-info { flex: 1; min-width: 0; }
+        .client-row-right {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex-shrink: 0;
+        }
+        .client-row-actions {
+          display: flex;
+          gap: 8px;
+          flex-shrink: 0;
+        }
+        @media (max-width: 640px) {
+          .client-row {
+            flex-wrap: wrap;
+            padding: 14px 16px;
+            gap: 10px;
+          }
+          .client-row-order { order: 0; }
+          .client-row-logo  { order: 1; }
+          .client-row-info  { order: 2; flex: 1; min-width: 0; }
+          .client-row-right { order: 3; width: 100%; justify-content: flex-start; padding-left: 34px; }
+          .client-row-actions { order: 4; width: 100%; padding-left: 34px; }
+        }
+        .client-del-banner {
+          background: #FEF2F2;
+          border: 1px solid #FECACA;
+          padding: 12px 20px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        @media (max-width: 480px) {
+          .client-del-banner { flex-direction: column; align-items: flex-start; gap: 10px; }
+          .client-del-banner button { width: 100%; }
+        }
+      `}</style>
       {/* Page header */}
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 28, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -291,7 +337,7 @@ export default function ClientsPage() {
           <div key={client.id}>
             {/* Delete confirmation */}
             {deleteConfirmId === client.id && (
-              <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', padding: '12px 20px', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+              <div className="client-del-banner">
                 <p style={{ flex: 1, fontSize: 13.5, color: '#7F1D1D', fontWeight: 500, margin: 0 }}>
                   Delete <strong>{client.name}</strong>? This cannot be undone.
                 </p>
@@ -306,48 +352,43 @@ export default function ClientsPage() {
               </div>
             )}
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '16px 20px', borderBottom: index < clients.length - 1 ? '1px solid #F1F5F9' : 'none', opacity: client.isEnabled ? 1 : 0.55, transition: 'opacity 0.15s' }}>
-              {/* Order */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 2, flexShrink: 0 }}>
+            <div className="client-row" style={{ borderBottom: index < clients.length - 1 ? '1px solid #F1F5F9' : 'none', opacity: client.isEnabled ? 1 : 0.55 }}>
+              {/* Order arrows */}
+              <div className="client-row-order" style={{ display: 'flex', flexDirection: 'column', gap: 2, flexShrink: 0 }}>
                 <button onClick={() => moveItem(index, -1)} disabled={index === 0}
-                  style={{ width: 24, height: 20, border: '1px solid #E2E8F0', borderRadius: 4, background: '#fff', cursor: index === 0 ? 'not-allowed' : 'pointer', fontSize: 9, color: '#94A3B8', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: index === 0 ? 0.4 : 1 }}>
-                  ▲
-                </button>
+                  style={{ width: 24, height: 20, border: '1px solid #E2E8F0', borderRadius: 4, background: '#fff', cursor: index === 0 ? 'not-allowed' : 'pointer', fontSize: 9, color: '#94A3B8', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: index === 0 ? 0.4 : 1 }}>▲</button>
                 <button onClick={() => moveItem(index, 1)} disabled={index === clients.length - 1}
-                  style={{ width: 24, height: 20, border: '1px solid #E2E8F0', borderRadius: 4, background: '#fff', cursor: index === clients.length - 1 ? 'not-allowed' : 'pointer', fontSize: 9, color: '#94A3B8', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: index === clients.length - 1 ? 0.4 : 1 }}>
-                  ▼
-                </button>
+                  style={{ width: 24, height: 20, border: '1px solid #E2E8F0', borderRadius: 4, background: '#fff', cursor: index === clients.length - 1 ? 'not-allowed' : 'pointer', fontSize: 9, color: '#94A3B8', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: index === clients.length - 1 ? 0.4 : 1 }}>▼</button>
               </div>
 
               {/* Logo */}
-              <div style={{ width: 80, height: 48, border: '1px solid #E2E8F0', borderRadius: 6, background: '#F8FAFC', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
+              <div className="client-row-logo" style={{ width: 72, height: 44, border: '1px solid #E2E8F0', borderRadius: 6, background: '#F8FAFC', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
                 <img src={logoSrc(client)} alt={client.altText || client.name}
-                  style={{ maxHeight: 36, maxWidth: 68, objectFit: 'contain' }}
-                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                />
+                  style={{ maxHeight: 36, maxWidth: 60, objectFit: 'contain' }}
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               </div>
 
               {/* Info */}
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 14, fontWeight: 600, color: '#14264F' }}>{client.name}</div>
+              <div className="client-row-info">
+                <div style={{ fontSize: 14, fontWeight: 600, color: '#14264F', overflowWrap: 'anywhere' }}>{client.name}</div>
                 {client.websiteUrl && (
                   <a href={client.websiteUrl} target="_blank" rel="noopener noreferrer"
-                    style={{ fontSize: 12, color: '#1F7A6E', textDecoration: 'none', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    style={{ fontSize: 12, color: '#1F7A6E', textDecoration: 'none', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>
                     {client.websiteUrl}
                   </a>
                 )}
               </div>
 
-              {/* Toggle */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              {/* Toggle + badge */}
+              <div className="client-row-right">
                 <ToggleSwitch checked={client.isEnabled} onChange={() => handleToggle(client)} />
-                <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 100, background: client.isEnabled ? 'rgba(16,185,129,0.12)' : 'rgba(107,114,128,0.1)', color: client.isEnabled ? '#065F46' : '#6B7280' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 100, background: client.isEnabled ? 'rgba(16,185,129,0.12)' : 'rgba(107,114,128,0.1)', color: client.isEnabled ? '#065F46' : '#6B7280', whiteSpace: 'nowrap' }}>
                   {client.isEnabled ? 'Enabled' : 'Disabled'}
                 </span>
               </div>
 
               {/* Actions */}
-              <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
+              <div className="client-row-actions">
                 <button onClick={() => openEdit(client)} style={btnSmSec}>Edit</button>
                 <button onClick={() => setDeleteConfirmId(client.id)} style={btnSmDanger}>Delete</button>
               </div>
