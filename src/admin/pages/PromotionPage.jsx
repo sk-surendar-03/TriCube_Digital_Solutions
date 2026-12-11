@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
 
@@ -305,29 +305,27 @@ export default function PromotionPage() {
     color: '#14264F',
   });
 
+  const btnPrimary = { display: 'inline-flex', alignItems: 'center', gap: 7, height: 40, padding: '0 20px', background: '#1F7A6E', color: '#fff', border: 'none', borderRadius: 8, fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' };
+
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '24px' }}>
-        <div>
-          <h1 style={{ fontSize: '24px', fontWeight: 700, color: '#14264F', margin: '0 0 8px' }}>Promotion Management</h1>
-          <p style={{ color: '#64748B', fontSize: '14px', margin: 0 }}>Manage floating promotional cards shown on the public website.</p>
+      {/* Page header */}
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 28, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{ width: 42, height: 42, borderRadius: 11, background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#C98A1B" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" width={22} height={22}>
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: '#14264F', letterSpacing: '-0.02em' }}>Promotion</div>
+            <div style={{ fontSize: 13.5, color: '#55657D', marginTop: 3 }}>Manage floating promotional cards shown on the public website.</div>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={openNew}
-          disabled={loading}
-          style={{
-            padding: '10px 18px',
-            background: loading ? '#94A3B8' : '#1F7A6E',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '8px',
-            fontSize: '14px',
-            fontWeight: 700,
-            cursor: loading ? 'not-allowed' : 'pointer',
-          }}
-        >
-          + Add Promotion
+        <button type="button" onClick={openNew} disabled={loading}
+          style={{ ...btnPrimary, background: loading ? '#94A3B8' : '#1F7A6E', cursor: loading ? 'not-allowed' : 'pointer' }}>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" width={15} height={15}><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          Add Promotion
         </button>
       </div>
 
@@ -349,16 +347,19 @@ export default function PromotionPage() {
       )}
 
       {/* Aggregate Stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 16, marginBottom: 24 }}>
         {[
-          ['Active Promotions', activeCount],
-          ['Total Impressions', totalImpressions],
-          ['Total Clicks', totalClicks],
-          ['Total Dismissals', totalDismissals],
-        ].map(([label, val]) => (
-          <div key={label} style={{ background: '#fff', borderRadius: '12px', padding: '20px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)', textAlign: 'center' }}>
-            <div style={{ fontSize: '28px', fontWeight: 800, color: '#14264F' }}>{val}</div>
-            <div style={{ fontSize: '12px', color: '#64748B', marginTop: '4px' }}>{label}</div>
+          { label: 'Active', val: activeCount, color: '#1F7A6E', bg: '#E6F4F2', icon: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" width={18} height={18}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
+          { label: 'Impressions', val: totalImpressions, color: '#3B82F6', bg: '#EFF6FF', icon: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" width={18} height={18}><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> },
+          { label: 'Clicks', val: totalClicks, color: '#8B5CF6', bg: '#F5F3FF', icon: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" width={18} height={18}><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> },
+          { label: 'Dismissals', val: totalDismissals, color: '#F59E0B', bg: '#FFFBEB', icon: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" width={18} height={18}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> },
+        ].map(({ label, val, color, bg, icon }) => (
+          <div key={label} style={{ background: '#fff', borderRadius: 12, padding: '18px 20px', boxShadow: '0 2px 8px rgba(20,38,79,0.08)', display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ width: 40, height: 40, borderRadius: 10, background: bg, color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{icon}</div>
+            <div>
+              <div style={{ fontSize: 24, fontWeight: 800, color: '#14264F', lineHeight: 1 }}>{val}</div>
+              <div style={{ fontSize: 12, color: '#55657D', marginTop: 4 }}>{label}</div>
+            </div>
           </div>
         ))}
       </div>
@@ -367,15 +368,12 @@ export default function PromotionPage() {
       {editingMode !== null && (
         <form onSubmit={handleSave} noValidate style={{ background: '#fff', border: '1px solid #CBD5E1', borderRadius: '12px', padding: '24px', marginBottom: '24px', boxShadow: '0 4px 16px rgba(15,23,42,0.06)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', gap: '12px', flexWrap: 'wrap' }}>
-            <h2 style={{ fontSize: '17px', fontWeight: 700, color: '#14264F', margin: 0 }}>
+            <h2 style={{ fontSize: 17, fontWeight: 700, color: '#14264F', margin: 0 }}>
               {editingMode === 'new' ? 'Add New Promotion' : 'Edit Promotion'}
             </h2>
-            <button
-              type="button"
-              onClick={cancelEdit}
-              style={{ padding: '6px 12px', background: '#F1F5F9', color: '#475569', border: 'none', borderRadius: '6px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
-            >
-              ✕ Cancel
+            <button type="button" onClick={cancelEdit}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 36, padding: '0 14px', background: '#F1F5F9', color: '#475569', border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
+              Cancel
             </button>
           </div>
 
@@ -594,8 +592,13 @@ export default function PromotionPage() {
           Loading promotions…
         </div>
       ) : promos.length === 0 ? (
-        <div style={{ background: '#fff', borderRadius: '12px', padding: '40px 24px', textAlign: 'center', color: '#94A3B8', fontSize: '14px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-          No promotions configured yet. Click &ldquo;+ Add Promotion&rdquo; to create one.
+        <div style={{ background: '#fff', borderRadius: 12, padding: '60px 24px', textAlign: 'center', boxShadow: '0 2px 8px rgba(20,38,79,0.08)' }}>
+          <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth={1.5} strokeLinecap="round" width={32} height={32}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div style={{ fontSize: 15, fontWeight: 700, color: '#14264F', marginBottom: 8 }}>No promotions yet</div>
+          <div style={{ fontSize: 14, color: '#94A3B8', marginBottom: 24 }}>Create a floating promotional card to show on the public website.</div>
+          <button type="button" onClick={openNew} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, height: 40, padding: '0 20px', background: '#1F7A6E', color: '#fff', border: 'none', borderRadius: 8, fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>+ Add Promotion</button>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

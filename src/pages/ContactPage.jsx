@@ -697,8 +697,8 @@ export default function ContactPage() {
                 Submit Your Enquiry
               </h2>
               <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#55657D' }}>
-                Complete the form below. On submission, an email will be prepared in your email client addressed to{' '}
-                <strong>contact@tricubedigitalsolutions.com</strong> with all your information prefilled.
+                Complete the form below. Your enquiry will be submitted directly to{' '}
+                <strong>contact@tricubedigitalsolutions.com</strong>. If submission fails, your email client will open as a backup.
               </p>
             </div>
 

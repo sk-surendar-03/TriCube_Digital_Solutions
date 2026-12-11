@@ -95,8 +95,8 @@ async function create(req, res, next) {
         sortOrder: nextOrder,
       },
     });
-    await logActivity(req, 'CLIENT_CREATE', `Created client: ${client.name}`);
-    return success(res, client, 201);
+    await logActivity(req.session.adminId, 'CLIENT_CREATE', `Created client: ${client.name}`, req.ip);
+    return success(res, client, 'Client created', 201);
   } catch (err) {
     return next(err);
   }
@@ -130,7 +130,7 @@ async function updateOne(req, res, next) {
         sortOrder: typeof sortOrder === 'number' ? sortOrder : existing.sortOrder,
       },
     });
-    await logActivity(req, 'CLIENT_UPDATE', `Updated client: ${updated.name}`);
+    await logActivity(req.session.adminId, 'CLIENT_UPDATE', `Updated client: ${updated.name}`, req.ip);
     return success(res, updated);
   } catch (err) {
     return next(err);
@@ -148,7 +148,7 @@ async function toggleStatus(req, res, next) {
       where: { id },
       data: { isEnabled: !existing.isEnabled },
     });
-    await logActivity(req, 'CLIENT_STATUS', `${updated.isEnabled ? 'Enabled' : 'Disabled'} client: ${updated.name}`);
+    await logActivity(req.session.adminId, 'CLIENT_STATUS', `${updated.isEnabled ? 'Enabled' : 'Disabled'} client: ${updated.name}`, req.ip);
     return success(res, updated);
   } catch (err) {
     return next(err);
@@ -165,7 +165,7 @@ async function reorder(req, res, next) {
         prisma.clientLogo.update({ where: { id: parseInt(id, 10) }, data: { sortOrder } })
       )
     );
-    await logActivity(req, 'CLIENT_REORDER', `Reordered ${items.length} clients`);
+    await logActivity(req.session.adminId, 'CLIENT_REORDER', `Reordered ${items.length} clients`, req.ip);
     return success(res, { ok: true });
   } catch (err) {
     return next(err);
@@ -188,7 +188,7 @@ async function remove(req, res, next) {
     if (!existing) return error(res, 'Client not found', 404);
     await prisma.clientLogo.delete({ where: { id } });
     safeDeleteFile(existing.logoUrl);
-    await logActivity(req, 'CLIENT_DELETE', `Deleted client: ${existing.name}`);
+    await logActivity(req.session.adminId, 'CLIENT_DELETE', `Deleted client: ${existing.name}`, req.ip);
     return success(res, { ok: true });
   } catch (err) {
     return next(err);
